@@ -1,0 +1,23 @@
+# Mohsin Jawad
+
+> Mohsin Jawad is a GTM automation engineer who has worked as a Senior SDR and a Sales Manager. He builds n8n, Make, Clay, Apify and Claude workflows that find target accounts, research and score them, and draft a first message for a sales rep to review. A person always approves the send.
+
+Open to GTM Engineer and automation roles and to project builds. Remote, working US, UK and EU hours.
+
+## Contact
+- Email: mohsin.salespro@gmail.com
+- LinkedIn: https://www.linkedin.com/in/mohsinjawad/
+- GitHub: https://github.com/mohsinjawad-gtm
+
+## Free resources
+- [GTM automation toolkit](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit): free n8n workflows, prompts and playbooks
+- [Meeting-prep brief](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/tree/main/n8n/02-website-account-brief): a sourced brief in Slack before every external call
+- [Hiring-signal radar](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/tree/main/n8n/04-hiring-signal-radar): companies hiring for roles you sell into
+- [Reddit intent radar](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/tree/main/n8n/05-reddit-intent-radar): people asking for a tool or venting about a competitor
+- [Reply triage](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/tree/main/n8n/03-reply-triage): sorts replies and drafts answers in Gmail
+- [Google Maps to call list](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/tree/main/n8n/01-google-maps-lead-scoring): scored local-business leads with a first line
+- [Signal cheat sheet](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/playbooks/signal-cheatsheet.md)
+- [Sales prompt library](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/tree/main/prompts)
+
+## Stack
+n8n, Make, Clay, Apify, Claude API, Python, Google Sheets, LinkedIn Sales Navigator, GitHub Actions
