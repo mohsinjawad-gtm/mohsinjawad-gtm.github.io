@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to sort outreach replies and draft answers automatically with n8n · free n8n workflow</title>
+<meta name="description" content="Label your campaign replies in Gmail, let n8n pick them up every 5 minutes, and have Claude sort each one (interested, referral, not now, out of office, unsubscribe) and draft an answer. Drafts are saved in Gmail and never sent, hot replies ping you in Slack, and everything is logged in a sheet.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/reply-triage/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to sort outreach replies and draft answers automatically with n8n · free n8n workflow">
+<meta property="og:description" content="Label your campaign replies in Gmail, let n8n pick them up every 5 minutes, and have Claude sort each one (interested, referral, not now, out of office, unsubscribe) and draft an answer. Drafts are saved in Gmail and never sent, hot replies ping you in Slack, and everything is logged in a sheet.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/reply-triage/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mohsinjawad-gtm.github.io/#me","name":"Mohsin Jawad","url":"https://mohsinjawad-gtm.github.io/"},{"@type":"HowTo","name":"How to sort outreach replies and draft answers automatically with n8n","description":"Label your campaign replies in Gmail, let n8n pick them up every 5 minutes, and have Claude sort each one (interested, referral, not now, out of office, unsubscribe) and draft an answer. Drafts are saved in Gmail and never sent, hot replies ping you in Slack, and everything is logged in a sheet.","totalTime":"PT10M","tool":[{"@type":"HowToTool","name":"n8n"},{"@type":"HowToTool","name":"Gmail"},{"@type":"HowToTool","name":"Anthropic API"},{"@type":"HowToTool","name":"Google Sheets"},{"@type":"HowToTool","name":"Slack"}],"step":[{"@type":"HowToStep","position":1,"text":"In Gmail, make a filter that adds the label outreach-replies to replies from your campaigns."},{"@type":"HowToStep","position":2,"text":"Import workflow.json into n8n."},{"@type":"HowToStep","position":3,"text":"Add credentials: Gmail, Anthropic (Header Auth, name x-api-key), Google Sheets and Slack."},{"@type":"HowToStep","position":4,"text":"Make a sheet with a Reply log tab and a Slack channel #hot-replies."},{"@type":"HowToStep","position":5,"text":"Edit Config: what you sell, your booking link and your name. Then activate."}],"author":{"@id":"https://mohsinjawad-gtm.github.io/#me"},"url":"https://mohsinjawad-gtm.github.io/workflows/reply-triage/","dateModified":"2026-12-13"},{"@type":"SoftwareSourceCode","name":"Reply triage (n8n workflow)","codeRepository":"https://github.com/mohsinjawad-gtm/gtm-automation-toolkit","url":"https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/03-reply-triage/workflow.json","programmingLanguage":"n8n workflow JSON","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://mohsinjawad-gtm.github.io/#me"},"isAccessibleForFree":true},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it ever reply on its own?","acceptedAnswer":{"@type":"Answer","text":"No. It only saves drafts in Gmail. A person reads and sends."}},{"@type":"Question","name":"What happens with unsubscribe requests?","acceptedAnswer":{"@type":"Answer","text":"They're logged and flagged so you can remove the person from every sequence. No draft is written."}},{"@type":"Question","name":"Does it work with any sequencer?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as replies land in Gmail. The Gmail label is the only hook."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mohsinjawad-gtm.github.io/"},{"@type":"ListItem","position":2,"name":"Workflows","item":"https://mohsinjawad-gtm.github.io/workflows/"},{"@type":"ListItem","position":3,"name":"Reply triage","item":"https://mohsinjawad-gtm.github.io/workflows/reply-triage/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main">
+      <a href="/#quests">Free workflows</a>
+      <a href="/#story">Story</a>
+      <a href="/#work">Work with me</a>
+      <a href="mailto:mohsin.salespro@gmail.com">Email</a>
+    </nav>
+    <div class="xp" aria-label="Your progress on this site">
+      <span class="xp-lvl">LVL 1 VISITOR</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/10</span><span class="sr" style="position:absolute;left:-999px">achievements</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / Reply triage</nav>
+    <span class="tag">QUEST 03 · FREE · ABOUT 10 MIN</span>
+    <h1 style="margin-top:18px">How to sort outreach replies and draft answers automatically with n8n</h1>
+    <p class="answer">Label your campaign replies in Gmail, let n8n pick them up every 5 minutes, and have Claude sort each one (interested, referral, not now, out of office, unsubscribe) and draft an answer. Drafts are saved in Gmail and never sent, hot replies ping you in Slack, and everything is logged in a sheet.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/03-reply-triage/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/03-reply-triage/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>interested</code></td><td>Slack ping and a drafted reply with your booking link, saved in Gmail</td></tr><tr><td><code>referral</code></td><td>Slack ping and a draft thanking them and asking for the intro</td></tr><tr><td><code>not_now</code></td><td>A draft confirming when to follow up, plus the date in your log</td></tr><tr><td><code>out_of_office</code></td><td>Logged with their return date</td></tr><tr><td><code>unsubscribe</code></td><td>Logged and flagged REMOVE FROM ALL SEQUENCES. Never drafted</td></tr><tr><td><code>not_interested / needs_review</code></td><td>Logged for you to look at</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Gmail (label: outreach-replies, every 5 min) → Claude labels it + drafts an answer
+    ├─ Google Sheet: every reply
+    ├─ Gmail: saves a draft (never sends)
+    └─ Slack: heads-up for interested + referrals</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>In Gmail, make a filter that adds the label <code>outreach-replies</code> to replies from your campaigns.</li><li>Import <code>workflow.json</code> into n8n.</li><li>Add credentials: Gmail, Anthropic (Header Auth, name <code>x-api-key</code>), Google Sheets and Slack.</li><li>Make a sheet with a <code>Reply log</code> tab and a Slack channel <code>#hot-replies</code>.</li><li>Edit <b>Config</b>: what you sell, your booking link and your name. Then activate.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>Drafts, never sends. The AI is right most of the time, and most isn't good enough for a prospect's inbox.</li><li>Unsubscribe always wins. "Sounds cool, but take me off your list" counts as unsubscribe. Honour it in your sequencer right away.</li><li>Uses Claude Haiku by default to keep it cheap. Change <code>model</code> in Config if you want.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Does it ever reply on its own?</summary><p>No. It only saves drafts in Gmail. A person reads and sends.</p></details><details><summary>What happens with unsubscribe requests?</summary><p>They&#x27;re logged and flagged so you can remove the person from every sequence. No draft is written.</p></details><details><summary>Does it work with any sequencer?</summary><p>Yes, as long as replies land in Gmail. The Gmail label is the only hook.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>Gmail</li><li>Anthropic API</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 10 min. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Reply triage">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/google-maps-lead-list/"><span class="emo" aria-hidden="true">🗺️</span><h3 style="margin:14px 0 6px">Google Maps to call list</h3><p class="muted" style="font-size:15px;margin:0">Local businesses with emails, a fit score, quoted proof and a first line, in a sheet.</p></a><a class="card" href="/workflows/meeting-prep-brief/"><span class="emo" aria-hidden="true">📅</span><h3 style="margin:14px 0 6px">Meeting-prep brief</h3><p class="muted" style="font-size:15px;margin:0">An hour before any call with an outside company, a short brief with sources lands in your Slack DMs.</p></a><a class="card" href="/workflows/hiring-signal-radar/"><span class="emo" aria-hidden="true">🧲</span><h3 style="margin:14px 0 6px">Hiring-signal radar</h3><p class="muted" style="font-size:15px;margin:0">Finds companies hiring for roles you care about and tells you who to email, why now and what to say.</p></a><a class="card" href="/workflows/reddit-intent-radar/"><span class="emo" aria-hidden="true">👂</span><h3 style="margin:14px 0 6px">Reddit intent radar</h3><p class="muted" style="font-size:15px;margin:0">Catches people asking for a tool or venting about a competitor, with a helpful reply idea.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
