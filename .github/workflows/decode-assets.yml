@@ -1,0 +1,27 @@
+# Turns any committed *.b64 file into its binary file (e.g. og.png.b64 -> og.png).
+# Exists because binary files were added through the browser editor, which only accepts text.
+name: Decode binary assets
+on:
+  push:
+    paths: ['**.b64']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and commit
+        run: |
+          for f in $(git ls-files '*.b64'); do
+            base64 -d "$f" > "${f%.b64}"
+            git rm -q "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Decode binary assets"
+            git push
+          fi
