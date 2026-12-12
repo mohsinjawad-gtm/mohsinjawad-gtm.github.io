@@ -1,5 +1,6 @@
 Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
 (Files in this folder are subsetted copies of these fonts.)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
