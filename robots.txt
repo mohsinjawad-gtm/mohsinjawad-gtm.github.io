@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohsinjawad-gtm.github.io/sitemap.xml
