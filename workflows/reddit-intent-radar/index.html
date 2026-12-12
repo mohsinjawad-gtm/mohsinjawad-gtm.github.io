@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find people on Reddit who are asking for a tool like yours · free n8n workflow</title>
+<meta name="description" content="Search the subreddits you care about every 3 hours, skip posts you&#x27;ve already seen, and have Claude flag the posts where someone genuinely needs help, with a helpful reply idea that isn&#x27;t a pitch. This free n8n workflow sends posts scoring 7 or more to Slack and a sheet.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/reddit-intent-radar/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to find people on Reddit who are asking for a tool like yours · free n8n workflow">
+<meta property="og:description" content="Search the subreddits you care about every 3 hours, skip posts you&#x27;ve already seen, and have Claude flag the posts where someone genuinely needs help, with a helpful reply idea that isn&#x27;t a pitch. This free n8n workflow sends posts scoring 7 or more to Slack and a sheet.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/reddit-intent-radar/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mohsinjawad-gtm.github.io/#me","name":"Mohsin Jawad","url":"https://mohsinjawad-gtm.github.io/"},{"@type":"HowTo","name":"How to find people on Reddit who are asking for a tool like yours","description":"Search the subreddits you care about every 3 hours, skip posts you've already seen, and have Claude flag the posts where someone genuinely needs help, with a helpful reply idea that isn't a pitch. This free n8n workflow sends posts scoring 7 or more to Slack and a sheet.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"n8n"},{"@type":"HowToTool","name":"Anthropic API"},{"@type":"HowToTool","name":"Google Sheets"},{"@type":"HowToTool","name":"Slack"}],"step":[{"@type":"HowToStep","position":1,"text":"Import workflow.json into n8n."},{"@type":"HowToStep","position":2,"text":"Add credentials: Anthropic (Header Auth, name x-api-key), Google Sheets and Slack. Reddit search needs no login."},{"@type":"HowToStep","position":3,"text":"In the Reddit: search node, put your Reddit username in the User-Agent header. Reddit asks for this."},{"@type":"HowToStep","position":4,"text":"Edit Config: subreddits (joined with +), keywords, competitors and what you sell."},{"@type":"HowToStep","position":5,"text":"Make a sheet with a Reddit leads tab and a Slack channel #reddit-leads. Activate."}],"author":{"@id":"https://mohsinjawad-gtm.github.io/#me"},"url":"https://mohsinjawad-gtm.github.io/workflows/reddit-intent-radar/","dateModified":"2026-12-13"},{"@type":"SoftwareSourceCode","name":"Reddit intent radar (n8n workflow)","codeRepository":"https://github.com/mohsinjawad-gtm/gtm-automation-toolkit","url":"https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/05-reddit-intent-radar/workflow.json","programmingLanguage":"n8n workflow JSON","license":"https://opensource.org/licenses/MIT","author":{"@id":"https://mohsinjawad-gtm.github.io/#me"},"isAccessibleForFree":true},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it post on Reddit for me?","acceptedAnswer":{"@type":"Answer","text":"No. It only suggests a reply. You decide whether and what to write."}},{"@type":"Question","name":"Is this allowed by Reddit?","acceptedAnswer":{"@type":"Answer","text":"Reading public search results is fine for light use. For commercial or heavy use, use Reddit's official API and follow each subreddit's rules."}},{"@type":"Question","name":"Which subreddits should I pick?","acceptedAnswer":{"@type":"Answer","text":"The ones your buyers actually ask questions in. Start with 3 to 5 and adjust after a week."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mohsinjawad-gtm.github.io/"},{"@type":"ListItem","position":2,"name":"Workflows","item":"https://mohsinjawad-gtm.github.io/workflows/"},{"@type":"ListItem","position":3,"name":"Reddit intent radar","item":"https://mohsinjawad-gtm.github.io/workflows/reddit-intent-radar/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main">
+      <a href="/#quests">Free workflows</a>
+      <a href="/#story">Story</a>
+      <a href="/#work">Work with me</a>
+      <a href="mailto:mohsin.salespro@gmail.com">Email</a>
+    </nav>
+    <div class="xp" aria-label="Your progress on this site">
+      <span class="xp-lvl">LVL 1 VISITOR</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/10</span><span class="sr" style="position:absolute;left:-999px">achievements</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / Reddit intent radar</nav>
+    <span class="tag">QUEST 05 · FREE · ABOUT 5 MIN</span>
+    <h1 style="margin-top:18px">How to find people on Reddit who are asking for a tool like yours</h1>
+    <p class="answer">Search the subreddits you care about every 3 hours, skip posts you&#x27;ve already seen, and have Claude flag the posts where someone genuinely needs help, with a helpful reply idea that isn&#x27;t a pitch. This free n8n workflow sends posts scoring 7 or more to Slack and a sheet.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/05-reddit-intent-radar/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/05-reddit-intent-radar/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>Intent</code></td><td>asking_for_tool, complaining_about_competitor and similar</td></tr><tr><td><code>Score</code></td><td>1 to 10, how strong the need is</td></tr><tr><td><code>Their pain</code></td><td>One line in plain words</td></tr><tr><td><code>Reply idea</code></td><td>A helpful answer to the actual question. Mention your product only if it truly fits</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Every 3 hours → Reddit search (your subreddits + keywords, last 24h)
+    → skip posts already seen → Claude: intent, score 1-10, their pain, a helpful reply
+    → score ≥ 7 → Sheet + Slack</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>Import <code>workflow.json</code> into n8n.</li><li>Add credentials: Anthropic (Header Auth, name <code>x-api-key</code>), Google Sheets and Slack. Reddit search needs no login.</li><li>In the <b>Reddit: search</b> node, put your Reddit username in the User-Agent header. Reddit asks for this.</li><li>Edit <b>Config</b>: <code>subreddits</code> (joined with +), <code>keywords</code>, <code>competitors</code> and what you sell.</li><li>Make a sheet with a <code>Reddit leads</code> tab and a Slack channel <code>#reddit-leads</code>. Activate.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>Help first. Answer the question, and say you work at the company if you mention it.</li><li>Read each subreddit's rules. Many ban self-promotion.</li><li>Nothing gets posted for you.</li><li>For heavy or commercial use, switch to Reddit's official API with OAuth and follow their terms.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Does it post on Reddit for me?</summary><p>No. It only suggests a reply. You decide whether and what to write.</p></details><details><summary>Is this allowed by Reddit?</summary><p>Reading public search results is fine for light use. For commercial or heavy use, use Reddit&#x27;s official API and follow each subreddit&#x27;s rules.</p></details><details><summary>Which subreddits should I pick?</summary><p>The ones your buyers actually ask questions in. Start with 3 to 5 and adjust after a week.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>Anthropic API</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 5 min. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Reddit intent radar">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/google-maps-lead-list/"><span class="emo" aria-hidden="true">🗺️</span><h3 style="margin:14px 0 6px">Google Maps to call list</h3><p class="muted" style="font-size:15px;margin:0">Local businesses with emails, a fit score, quoted proof and a first line, in a sheet.</p></a><a class="card" href="/workflows/meeting-prep-brief/"><span class="emo" aria-hidden="true">📅</span><h3 style="margin:14px 0 6px">Meeting-prep brief</h3><p class="muted" style="font-size:15px;margin:0">An hour before any call with an outside company, a short brief with sources lands in your Slack DMs.</p></a><a class="card" href="/workflows/reply-triage/"><span class="emo" aria-hidden="true">📥</span><h3 style="margin:14px 0 6px">Reply triage</h3><p class="muted" style="font-size:15px;margin:0">Sorts every reply, pings you about the hot ones and drafts your answer in Gmail. You hit send.</p></a><a class="card" href="/workflows/hiring-signal-radar/"><span class="emo" aria-hidden="true">🧲</span><h3 style="margin:14px 0 6px">Hiring-signal radar</h3><p class="muted" style="font-size:15px;margin:0">Finds companies hiring for roles you care about and tells you who to email, why now and what to say.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
