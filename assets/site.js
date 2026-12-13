@@ -261,7 +261,7 @@
   const wrap = document.createElement('div');
   wrap.className = 'pip mini';
   wrap.innerHTML = `
-<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><div class="pip-stats"><span class="ps-l"></span><span class="ps-bar"><i></i></span><span class="ps-x"></span></div><div class="pip-actions"><button class="pip-mail" type="button">✉ EMAIL MOHSIN</button><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-achv" type="button">ACHIEVEMENTS</button><button class="pip-hide" type="button">Hide Pip</button></div><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
+<div class="pip-bubble" role="status" hidden><span class="pip-text"></span><div class="pip-stats"><span class="ps-l"></span><span class="ps-bar"><i></i></span><span class="ps-x"></span></div><div class="pip-actions"><button class="pip-mail" type="button">✉ EMAIL MOHSIN</button><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-achv" type="button">ACHIEVEMENTS</button><button class="pip-hide" type="button">Hide Pip</button></div><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
 <span class="pip-perchbar" aria-hidden="true"></span>
 <button class="pip-bird" type="button" aria-label="Pip the parrot. Click for a tip.">
 <svg viewBox="0 0 120 140" aria-hidden="true">
