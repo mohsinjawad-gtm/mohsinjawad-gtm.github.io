@@ -560,10 +560,9 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 .pip.ready { opacity: 1; }
 .pip.big { --pw: 150px; }
 .pip.mini { --pw: 52px; }
-.pip.morph { transition: left .55s cubic-bezier(.3,1.25,.4,1), top .55s cubic-bezier(.3,1.25,.4,1), width .55s cubic-bezier(.3,1.25,.4,1), height .55s cubic-bezier(.3,1.25,.4,1); }
 .pip .pip-bird, .pip.perch .pip-bird { width: 100%; height: 100%; margin: 0; }
 .pip .pip-perchbar { display: none; left: 6%; width: 74%; bottom: calc(17.1% - 6px); height: 6px; }
-.pip.big.on-title .pip-perchbar { display: block; }
+.pip.big.on-branch .pip-perchbar { display: block; }
 .pip .pip-bubble { position: absolute; margin: 0; width: 300px; max-width: calc(100vw - 16px); }
 .pip.big .pip-bubble { right: calc(100% + 10px); bottom: 32%; transform-origin: 100% 100%; }
 .pip.big .pip-bubble::before { left: auto; right: -12px; bottom: 14px; border: 6px solid transparent; border-left: 8px solid var(--ink); border-right: 0; }
@@ -578,3 +577,25 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 .hud { background: var(--void); }
 @media print { .pip { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .pip.morph { transition: none; } }
+
+/* ---------- Header v4: items in the middle, Pip's nest at the right end ---------- */
+.hud .wrap { position: relative; }
+.hud .brand { flex: 1 1 0; }
+.hud .mainnav { margin-left: 0; }
+.hud .wrap::after { content: ""; flex: 1 1 0; }
+.pip-nest { position: absolute; right: 24px; bottom: 15px; width: 70px; height: 7px; background: #7A5230; border: 2px solid var(--ink); border-radius: 4px; pointer-events: none; }
+.pip-nest::before, .pip-nest::after { content: ""; position: absolute; width: 13px; height: 9px; background: #22A35A; border: 2px solid var(--ink); border-radius: 0 10px 0 10px; }
+.pip-nest::before { right: 4px; top: -12px; }
+.pip-nest::after { right: -12px; top: -4px; transform: rotate(40deg); }
+@media (max-width: 620px) {
+  .hud .wrap::after { display: none; }
+  .pip-nest { right: -2px; bottom: -44px; width: 48px; border-right: 0; border-radius: 4px 0 0 4px; }
+  .pip-nest::after { display: none; }
+  .hud:not(.pip-home) .pip-nest { display: none; }
+}
+
+/* ---------- Pip v4: a ledge or a branch on the page, flight between homes ---------- */
+.pip .pip-perchbar { left: 14%; right: calc(0px - var(--reach, 0px)); width: auto; height: 9px; bottom: calc(17.1% - 8px); background: #7A5230; border: 2px solid var(--ink); border-right: 0; border-radius: 5px 0 0 5px; }
+.pip .pip-perchbar::after { content: ""; position: absolute; right: 30%; top: -14px; width: 16px; height: 11px; background: #22A35A; border: 2px solid var(--ink); border-radius: 0 12px 0 12px; }
+.pip.travel .pip-bubble { display: none; }
+.pip.face-r .pip-bird { transform: scaleX(-1); }
