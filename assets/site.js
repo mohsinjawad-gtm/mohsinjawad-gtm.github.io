@@ -26,6 +26,7 @@
     'cheat-open': ['Power-up found', 'Opened a cheat sheet', 100],
     'cheat-copy': ['Copy that', 'Copied a line from a cheat sheet', 50],
     'cheat-pdf': ['Saved for later', 'Saved a cheat sheet as PDF', 50],
+    'tool-use': ['Mission control', 'Used the cold email launch planner', 100],
   };
   const levelOf = xp => { let i = 0; LEVELS.forEach(([t], j) => { if (xp >= t) i = j; }); return i; };
 
