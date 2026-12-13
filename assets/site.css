@@ -615,3 +615,26 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 @media (max-width: 760px) { .pip-chirp { font-size: 13px; max-width: 190px; } }
 @media (prefers-reduced-motion: reduce) { .pb-leaf, .boing .pb { animation: none; } }
 @media print { .pip-nest { display: none; } }
+
+/* Hero pixel scene: Mohsin at his desk, animated in site.js */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 430px); gap: 56px; align-items: center; }
+.hero-grid .hero-copy { min-width: 0; }
+.hero-grid h1 { font-size: clamp(56px, 6.6vw, 104px); }
+.hero-art { position: relative; margin: 110px 0 0; }
+.hero-art.missing { display: none; }
+.scene { position: relative; aspect-ratio: 972 / 941; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--ink); overflow: hidden; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.scene .glow { position: absolute; left: 68%; top: 49%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(rgba(255,200,110,.5), rgba(255,170,70,.16) 45%, transparent 70%); mix-blend-mode: screen; animation: scene-flick 3.2s infinite steps(1); }
+@keyframes scene-flick { 0%,100% { opacity: .85; } 12% { opacity: 1; } 30% { opacity: .78; } 55% { opacity: .95; } 70% { opacity: .74; } 85% { opacity: 1; } }
+.scene .lid { position: absolute; background-size: 100% 100%; image-rendering: pixelated; opacity: 0; }
+.scene.blink .lid { opacity: 1; }
+.scene .lights i { position: absolute; background: #1A1530; opacity: 0; }
+.scene .lights i.off { opacity: .85; }
+.hero-art .hi { position: absolute; left: -16px; bottom: 20px; margin: 0; background: var(--cream); border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 7px 12px; font: italic 400 15px/1.2 var(--sans); color: var(--ink); transform: rotate(-3deg); animation: scene-wob 5s infinite; }
+@keyframes scene-wob { 0%,88%,100% { transform: rotate(-3deg); } 92% { transform: rotate(3deg); } 96% { transform: rotate(-5deg); } }
+@media (max-width: 1060px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 36px; } }
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-art { margin: 8px 0 0; max-width: 460px; }
+}
+@media (prefers-reduced-motion: reduce) { .scene .glow, .hero-art .hi { animation: none; } }
