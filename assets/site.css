@@ -497,7 +497,7 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 .pip.perch .pip-bubble { position: absolute; right: 150px; bottom: 140px; margin: 0; width: 300px; max-width: none; transform-origin: 100% 100%; }
 .pip-bubble::before { content: ""; position: absolute; left: -12px; bottom: 14px; border: 6px solid transparent; border-right: 8px solid var(--ink); border-left: 0; }
 .pip.perch .pip-bubble::before { left: auto; right: -12px; border-right: 0; border-left: 8px solid var(--ink); }
-.pip-bubble b.who { display: block; font: 400 18px/1 var(--display); letter-spacing: .02em; margin-bottom: 4px; color: var(--red); }
+.pip-text { display: block; font-style: italic; padding-left: 10px; border-left: 3px solid var(--red); }
 .pip-bubble a { font-weight: 600; }
 .pip-x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; background: none; font: 700 18px/1 var(--sans); cursor: pointer; color: var(--ink); }
 .pip-next { margin-top: 8px; font: 400 11px var(--pixel); background: var(--yellow); border: 1.5px solid var(--ink); padding: 5px 8px; cursor: pointer; color: var(--ink); }
