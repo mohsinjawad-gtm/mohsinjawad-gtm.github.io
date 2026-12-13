@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold email launch planner: domains, inboxes and DNS check · Mohsin Jawad</title>
+<meta name="description" content="Type how many people you want to reach each month. The planner works out how many sending domains and inboxes you need, what that costs and the earliest safe day to start. Then check your domain: it reads your live SPF, DKIM, DMARC and MX records and gives you the exact record to fix anything that&#x27;s">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/tools/cold-email-planner/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="Cold email launch planner: domains, inboxes and DNS check · Mohsin Jawad">
+<meta property="og:description" content="Type how many people you want to reach each month. The planner works out how many sending domains and inboxes you need, what that costs and the earliest safe day to start. Then check your domain: it reads your live SPF, DKIM, DMARC and MX records and gives you the exact record to fix anything that&#x27;s">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/tools/cold-email-planner/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mohsinjawad-gtm.github.io/#me","name":"Mohsin Jawad","url":"https://mohsinjawad-gtm.github.io/"},{"@type":"WebApplication","name":"Cold email launch planner","url":"https://mohsinjawad-gtm.github.io/tools/cold-email-planner/","description":"Type how many people you want to reach each month. The planner works out how many sending domains and inboxes you need, what that costs and the earliest safe day to start. Then check your domain: it reads your live SPF, DKIM, DMARC and MX records and gives you the exact record to fix anything that's wrong. Free, no signup, nothing stored.","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://mohsinjawad-gtm.github.io/#me"},"datePublished":"2026-12-13","dateModified":"2026-12-13","featureList":["Sending domain and inbox calculator","Monthly cost estimate","Warm-up and ramp-up dates","Live SPF check","Live DKIM check","Live DMARC check","MX check","Copy-paste DNS fixes"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many inboxes do I need for cold email?","acceptedAnswer":{"@type":"Answer","text":"Divide the emails you'll send per day by what one inbox can send safely. A common rule of thumb is about 30 cold emails per inbox per day, so 1,000 new prospects a month with a 3-step sequence is about 143 emails a day, or 5 inboxes plus a spare. The planner does this math for you."}},{"@type":"Question","name":"How many cold emails can one inbox send per day?","acceptedAnswer":{"@type":"Answer","text":"There's no official number. Many teams keep each inbox at 20 to 50 cold emails a day and start at the low end. Fewer emails per inbox, spread across more inboxes, is safer than pushing one inbox hard."}},{"@type":"Question","name":"Should I send cold email from my main domain?","acceptedAnswer":{"@type":"Answer","text":"It's safer not to. Use a separate domain that looks like your brand (for example getacme.com) and point its website to your main site. If the cold domain gets a bad reputation, your main domain's everyday email is untouched."}},{"@type":"Question","name":"How long should I warm up a new inbox?","acceptedAnswer":{"@type":"Answer","text":"Most teams warm up new inboxes for 2 to 4 weeks before sending campaigns, then raise volume slowly. The planner uses 21 days by default and lets you change it."}},{"@type":"Question","name":"What are SPF, DKIM and DMARC?","acceptedAnswer":{"@type":"Answer","text":"They're DNS records that prove you're allowed to send from your domain. SPF lists the servers that can send for you, DKIM signs each email, and DMARC tells inboxes what to do when those checks fail. Gmail and Yahoo expect all three from anyone sending a lot of email."}},{"@type":"Question","name":"Does this tool store my domain or send emails?","acceptedAnswer":{"@type":"Answer","text":"No. The domain check reads public DNS records through Google's public DNS service, right from your browser. Nothing is saved, and no email is sent."}},{"@type":"Question","name":"Can it check blacklists or verify email addresses?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Both need a server, and this page runs entirely in your browser. For blacklists, use a dedicated checker. For verifying addresses, use a tool like Hunter or Snov.io."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mohsinjawad-gtm.github.io/"},{"@type":"ListItem","position":2,"name":"Cold email launch planner","item":"https://mohsinjawad-gtm.github.io/tools/cold-email-planner/"}]}]}</script>
+</head>
+<body data-page="tool">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main">
+      <a href="/#quests">Free workflows</a>
+      <a href="/#story">Story</a>
+      <a href="/#work">Work with me</a>
+      <a href="mailto:mohsin.salespro@gmail.com">Email</a>
+    </nav>
+    <div class="xp" aria-label="Your progress on this site">
+      <span class="xp-lvl">LVL 1 VISITOR</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/13</span><span class="sr" style="position:absolute;left:-999px">achievements</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Cold email launch planner</nav>
+    <span class="tag">FREE TOOL · NO SIGNUP · UPDATED 2026-12-13</span>
+    <h1 style="margin-top:18px">Plan your cold email setup before you buy a single domain</h1>
+    <p class="answer">Type how many people you want to reach each month. The planner works out how many sending domains and inboxes you need, what that costs and the earliest safe day to start. Then check your domain: it reads your live SPF, DKIM, DMARC and MX records and gives you the exact record to fix anything that&#x27;s wrong. Free, no signup, nothing stored.</p>
+
+    <section class="tool" aria-labelledby="plan-h">
+      <h2 id="plan-h"><span class="stepn">1</span> How much do you want to send?</h2>
+      <div class="planner">
+        <form class="inputs" id="plan" onsubmit="return false">
+          <label class="fld"><span>New prospects per month</span><input id="prospects" type="number" inputmode="decimal" value="1000" min="1" max="1000000" step="50"><small>People you'll contact for the first time</small></label>
+          <label class="fld"><span>Emails per prospect</span><input id="steps" type="number" inputmode="decimal" value="3" min="1" max="10" step="1"><small>First email plus follow-ups</small></label>
+          <label class="fld"><span>Sending days per month</span><input id="days" type="number" inputmode="decimal" value="21" min="1" max="31" step="1"><small>Weekdays only is about 21</small></label>
+          <details class="more">
+            <summary>Change the safety limits and prices</summary>
+            <label class="fld"><span>Emails per inbox per day</span><input id="perInbox" type="number" inputmode="decimal" value="30" min="5" max="100" step="5"><small>Rule of thumb: 20 to 50. Lower is safer</small></label>
+            <label class="fld"><span>Inboxes per domain</span><input id="perDomain" type="number" inputmode="decimal" value="3" min="1" max="5" step="1"><small>2 to 3 is common</small></label>
+            <label class="fld"><span>Inbox price per month (USD)</span><input id="inboxCost" type="number" inputmode="decimal" value="7" min="0" max="100" step="0.5"><small>Use your email provider's current price</small></label>
+            <label class="fld"><span>Domain price per year (USD)</span><input id="domainCost" type="number" inputmode="decimal" value="12" min="0" max="200" step="1"><small>A .com is usually about this</small></label>
+            <label class="fld"><span>Warm-up days</span><input id="warmup" type="number" inputmode="decimal" value="21" min="0" max="60" step="1"><small>Most teams use 14 to 28</small></label>
+            <label class="chk"><input id="spare" type="checkbox" checked> Add spare inboxes (20%) so one bad inbox doesn't stop the campaign</label>
+          </details>
+        </form>
+        <div class="results" aria-live="polite">
+          <div class="big">
+            <div><b id="r-domains">-</b><span>domains</span></div>
+            <div><b id="r-inboxes">-</b><span>inboxes</span></div>
+            <div><b id="r-cost">-</b><span>per month</span></div>
+          </div>
+          <ul class="lines">
+            <li><span>Emails per month</span><b id="r-month">-</b></li>
+            <li><span>Emails per day</span><b id="r-day">-</b></li>
+            <li><span>Each inbox sends per day</span><b id="r-each">-</b></li>
+            <li><span>Domains, first year</span><b id="r-yearly">-</b></li>
+          </ul>
+          <h3>Your timeline if you buy today</h3>
+          <ol class="timeline" id="r-timeline"></ol>
+          <p class="warn" id="r-warn" hidden></p>
+          <button class="btn btn-ghost" id="copyplan" type="button">Copy this plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool" aria-labelledby="check-h">
+      <h2 id="check-h"><span class="stepn">2</span> Is your domain ready to send?</h2>
+      <p class="muted">Checks the records Gmail and Outlook look at: MX, SPF, DKIM and DMARC. It reads public DNS only, through Google's public DNS. Nothing is stored.</p>
+      <form class="checkform" id="check">
+        <label class="sr" for="domain" style="position:absolute;left:-999px">Domain or email address</label>
+        <input id="domain" type="text" placeholder="yourdomain.com or you@yourdomain.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn btn-main" type="submit">Check domain</button>
+      </form>
+      <details class="more" style="max-width:720px">
+        <summary>My DKIM selector isn't standard</summary>
+        <label class="fld"><span>DKIM selector</span><input id="selector" type="text" placeholder="for example: s1" autocomplete="off" autocapitalize="off" spellcheck="false"><small>Find it in your email provider's DKIM settings, or in an email you sent: look for s= in the DKIM-Signature header.</small></label>
+      </details>
+      <div id="report" aria-live="polite"></div>
+    </section>
+
+    <div class="prose" style="max-width:860px;margin-top:72px">
+      <h2>How the planner does the math</h2>
+      <ul class="rules">
+        <li>Emails per month = new prospects × emails per prospect. Follow-ups count, because every follow-up is a send.</li>
+        <li>Inboxes = emails per day ÷ emails per inbox per day, rounded up, plus 20% spare if that's switched on.</li>
+        <li>Domains = inboxes ÷ inboxes per domain, rounded up.</li>
+        <li>Timeline: warm-up only, then a week at half speed, a week at three-quarters, then full speed. Slow ramps protect new domains.</li>
+        <li>These are rules of thumb, not guarantees. A good list and a relevant message matter more than any setting.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>How many inboxes do I need for cold email?</summary><p>Divide the emails you&#x27;ll send per day by what one inbox can send safely. A common rule of thumb is about 30 cold emails per inbox per day, so 1,000 new prospects a month with a 3-step sequence is about 143 emails a day, or 5 inboxes plus a spare. The planner does this math for you.</p></details><details><summary>How many cold emails can one inbox send per day?</summary><p>There&#x27;s no official number. Many teams keep each inbox at 20 to 50 cold emails a day and start at the low end. Fewer emails per inbox, spread across more inboxes, is safer than pushing one inbox hard.</p></details><details><summary>Should I send cold email from my main domain?</summary><p>It&#x27;s safer not to. Use a separate domain that looks like your brand (for example getacme.com) and point its website to your main site. If the cold domain gets a bad reputation, your main domain&#x27;s everyday email is untouched.</p></details><details><summary>How long should I warm up a new inbox?</summary><p>Most teams warm up new inboxes for 2 to 4 weeks before sending campaigns, then raise volume slowly. The planner uses 21 days by default and lets you change it.</p></details><details><summary>What are SPF, DKIM and DMARC?</summary><p>They&#x27;re DNS records that prove you&#x27;re allowed to send from your domain. SPF lists the servers that can send for you, DKIM signs each email, and DMARC tells inboxes what to do when those checks fail. Gmail and Yahoo expect all three from anyone sending a lot of email.</p></details><details><summary>Does this tool store my domain or send emails?</summary><p>No. The domain check reads public DNS records through Google&#x27;s public DNS service, right from your browser. Nothing is saved, and no email is sent.</p></details><details><summary>Can it check blacklists or verify email addresses?</summary><p>Not yet. Both need a server, and this page runs entirely in your browser. For blacklists, use a dedicated checker. For verifying addresses, use a tool like Hunter or Snov.io.</p></details></div>
+    </div>
+
+    <section class="block noprint" style="padding-top:72px">
+      <div class="card cta">
+        <div><h2 style="font-size:28px;margin:0 0 8px">Want this set up for you?</h2>
+        <p class="muted" style="margin:0">Domains, inboxes, DNS, warm-up and the workflows that fill your sequences. I'll do the setup and hand it over.</p></div>
+        <a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Cold%20email%20setup">Email me</a>
+      </div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </div>
+</main>
+<style>
+.tool { margin-top: 64px; }
+.tool h2 { font-size: 30px; letter-spacing: -0.03em; margin: 0 0 20px; display: flex; align-items: center; gap: 14px; }
+.stepn { font: 400 14px var(--pixel); color: var(--void); background: var(--gold); width: 30px; height: 30px; border-radius: 8px; display: inline-grid; place-items: center; flex: none; }
+.planner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.inputs, .results { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+.results { position: sticky; top: calc(var(--hud-h) + 16px); }
+.fld { display: grid; gap: 6px; margin-bottom: 18px; }
+.fld > span { font-weight: 600; font-size: 16px; }
+.fld small { color: var(--muted); font-size: 13px; }
+.tool input[type=number], .tool input[type=text] { font: 500 18px var(--mono); color: var(--text); background: #0A0D15; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.tool input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,201,74,.15); }
+.tool input[aria-invalid=true] { border-color: #FF6B6B; }
+.more { margin: 4px 0 8px; }
+.more summary { cursor: pointer; color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+.more summary:hover { color: var(--text); }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--muted); cursor: pointer; }
+.chk input { margin-top: 5px; accent-color: #FFC94A; }
+.big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.big div { background: #0A0D15; border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px; text-align: center; }
+.big b { display: block; font: 400 clamp(24px, 3vw, 34px) var(--pixel); color: var(--gold); line-height: 1.1; }
+.big span { font-size: 13px; color: var(--muted); }
+.lines { list-style: none; padding: 0; margin: 0 0 18px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.lines b { color: var(--text); font: 500 15px var(--mono); }
+.results h3 { font-size: 17px; margin: 0 0 10px; }
+.timeline { list-style: none; padding: 0; margin: 0 0 18px; font-size: 15px; }
+.timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 7px 0; color: var(--muted); }
+.timeline li b { font: 500 13px var(--mono); color: var(--text); padding-top: 2px; }
+.warn { font-size: 14px; color: #FFD98A; background: rgba(255,201,74,.07); border: 1px solid rgba(255,201,74,.3); border-radius: 12px; padding: 12px 14px; }
+.checkform { display: flex; gap: 12px; max-width: 720px; margin: 20px 0 12px; }
+.checkform input { flex: 1; min-width: 0; }
+#report { margin-top: 20px; max-width: 860px; }
+.verdict { display: flex; gap: 20px; align-items: center; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 20px 24px; margin-bottom: 14px; }
+.verdict .score { font: 400 40px var(--pixel); line-height: 1; }
+.verdict p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.chkrow { border: 1px solid var(--line); border-left-width: 4px; border-radius: 14px; padding: 16px 18px; margin: 10px 0; background: var(--panel); }
+.chkrow.pass { border-left-color: var(--win); }
+.chkrow.warn2 { border-left-color: var(--gold); }
+.chkrow.fail { border-left-color: #FF6B6B; }
+.chkrow h3 { font-size: 18px; margin: 0; display: flex; gap: 10px; align-items: center; }
+.chkrow h3 .st { font: 400 11px var(--pixel); padding: 3px 7px; border-radius: 6px; }
+.pass .st { color: var(--win); border: 1px solid rgba(47,208,138,.5); }
+.warn2 .st { color: var(--gold); border: 1px solid rgba(255,201,74,.5); }
+.fail .st { color: #FF8A8A; border: 1px solid rgba(255,107,107,.5); }
+.chkrow p { margin: 8px 0 0; font-size: 15px; color: #C9CFDC; }
+.chkrow code.found { display: block; margin-top: 8px; font: 13px/1.5 var(--mono); color: var(--muted); word-break: break-all; }
+.fix { margin-top: 10px; }
+.fix .lbl { font-size: 13px; color: var(--muted); }
+.cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.cta:hover { transform: none; }
+@media (max-width: 860px) {
+  .planner { grid-template-columns: 1fr; }
+  .results { position: static; }
+  .timeline li { grid-template-columns: 64px 1fr; }
+  .big b { font-size: 24px; }
+  .checkform, .cta { flex-direction: column; align-items: stretch; }
+}
+</style>
+<script src="/assets/site.js" defer></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const money = n => '$' + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2).replace(/\.00$/, ''));
+  const day = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  let awarded = false;
+  const award = () => { if (!awarded) { awarded = true; window.mjAward && window.mjAward('tool-use'); } };
+
+  /* ---------- 1. Planner ---------- */
+  const F = ['prospects', 'steps', 'days', 'perInbox', 'perDomain', 'inboxCost', 'domainCost', 'warmup'];
+  let planText = '';
+  function read() {
+    const v = {}; let ok = true;
+    for (const k of F) {
+      const el = $(k), n = parseFloat(el.value), mn = parseFloat(el.min), mx = parseFloat(el.max);
+      const bad = !isFinite(n) || n < mn || n > mx;
+      el.setAttribute('aria-invalid', bad); if (bad) ok = false; v[k] = n;
+    }
+    v.spare = $('spare').checked;
+    return ok ? v : null;
+  }
+  function plan() {
+    const v = read();
+    const ids = ['r-domains', 'r-inboxes', 'r-cost', 'r-month', 'r-day', 'r-each', 'r-yearly'];
+    if (!v) { ids.forEach(i => $(i).textContent = '-'); $('r-timeline').innerHTML = '<li>Fix the highlighted number to see your plan.</li>'; $('r-warn').hidden = true; planText = ''; return; }
+    const month = v.prospects * v.steps, perDay = month / v.days;
+    const base = Math.max(1, Math.ceil(perDay / v.perInbox));
+    const inboxes = v.spare ? base + Math.max(1, Math.ceil(base * 0.2)) : base;
+    const domains = Math.ceil(inboxes / v.perDomain);
+    const cost = inboxes * v.inboxCost + domains * v.domainCost / 12;
+    const each = perDay / inboxes;
+    $('r-domains').textContent = fmt(domains); $('r-inboxes').textContent = fmt(inboxes);
+    $('r-cost').textContent = money(cost); $('r-month').textContent = fmt(month);
+    $('r-day').textContent = fmt(perDay); $('r-each').textContent = Math.ceil(each);
+    $('r-yearly').textContent = money(domains * v.domainCost);
+    const t0 = new Date(), w = Math.round(v.warmup);
+    const steps = [
+      [t0, `Buy ${domains} domain${domains > 1 ? 's' : ''}, create ${inboxes} inboxes, set SPF, DKIM and DMARC (check them below)`],
+      [addDays(t0, 1), w ? `Start warm-up. No campaigns yet` : `No warm-up set. Risky for new domains`],
+      [addDays(t0, w + 1), `First campaigns at half speed: about ${fmt(perDay / 2)} emails a day`],
+      [addDays(t0, w + 8), `Three-quarter speed: about ${fmt(perDay * 0.75)} a day`],
+      [addDays(t0, w + 15), `Full speed: about ${fmt(perDay)} a day. Keep warm-up running in the background`],
+    ];
+    $('r-timeline').innerHTML = steps.map(([d, t]) => `<li><b>${day(d)}</b><span>${t}</span></li>`).join('');
+    const warns = [];
+    if (v.perInbox > 50) warns.push('More than 50 cold emails per inbox per day is aggressive. Expect more spam-folder placement.');
+    if (w < 14) warns.push('Less than 2 weeks of warm-up is risky for brand-new domains.');
+    if (inboxes > 60) warns.push(`At ${fmt(inboxes)} inboxes, managing them by hand gets hard. Use a sending tool with inbox rotation and health monitoring.`);
+    if (v.steps > 5) warns.push('Long sequences annoy people. Most replies come from the first 3 emails.');
+    $('r-warn').hidden = !warns.length; $('r-warn').textContent = warns.join(' ');
+    planText = `Cold email plan (${location.origin}${location.pathname})\n` +
+      `${fmt(v.prospects)} new prospects/month x ${v.steps} emails = ${fmt(month)} emails/month, ${fmt(perDay)}/day\n` +
+      `${domains} domains, ${inboxes} inboxes (${v.perInbox}/inbox/day max${v.spare ? ', 20% spare' : ''})\n` +
+      `About ${money(cost)}/month\n` + steps.map(([d, t]) => `${day(d)}: ${t}`).join('\n');
+  }
+  $('plan').addEventListener('input', () => { plan(); award(); });
+  $('copyplan').addEventListener('click', async ev => {
+    if (!planText) return;
+    try { await navigator.clipboard.writeText(planText); ev.target.textContent = 'Copied ✓'; } catch { ev.target.textContent = 'Copy failed. Select the numbers instead'; }
+    setTimeout(() => ev.target.textContent = 'Copy this plan', 1600); award();
+  });
+  plan();
+
+  /* ---------- 2. Domain check (DNS over HTTPS, read only) ---------- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TYPES = { TXT: 16, MX: 15, CNAME: 5 };
+  async function dns(name, type) {
+    const tries = [
+      [`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`, {}],
+      [`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, { headers: { accept: 'application/dns-json' } }],
+    ];
+    let lastErr;
+    for (const [url, opt] of tries) {
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+      try {
+        const r = await fetch(url, { ...opt, signal: ac.signal }); clearTimeout(t);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (j.Status === 2) throw new Error('SERVFAIL');
+        return { status: j.Status, answers: (j.Answer || []).filter(a => a.type === TYPES[type]).map(a => a.data) };
+      } catch (err) { clearTimeout(t); lastErr = err; }
+    }
+    throw lastErr;
+  }
+  const txt = d => d.replace(/^"|"$/g, '').replace(/"\s*"/g, '');
+  const normalize = raw => {
+    let d = raw.trim().toLowerCase();
+    if (d.includes('@')) d = d.split('@').pop();
+    d = d.replace(/^[a-z]+:\/\//, '').split(/[\/?#:]/)[0].replace(/^www\./, '').replace(/\.$/, '');
+    return /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/.test(d) ? d : null;
+  };
+  const PROVIDERS = [
+    [/google\.com\.?$|googlemail\.com\.?$/, 'google', 'Google Workspace', 'include:_spf.google.com'],
+    [/outlook\.com\.?$/, 'microsoft', 'Microsoft 365', 'include:spf.protection.outlook.com'],
+    [/zoho\.(com|eu|in)\.?$/, 'zoho', 'Zoho Mail', 'include:zohomail.com'],
+  ];
+  const DKIM_HELP = {
+    google: 'In the Google Admin console go to Apps → Google Workspace → Gmail → Authenticate email. Generate a record, add it as a TXT record at google._domainkey, wait an hour, then click Start authentication.',
+    microsoft: 'In the Microsoft Defender portal open Email authentication settings → DKIM, pick your domain, add the two CNAME records it shows (selector1 and selector2), then turn signing on.',
+    zoho: 'In the Zoho Mail admin console go to Domains → Email configuration → DKIM, add a selector, publish the TXT record it gives you, then verify.',
+    other: 'Turn on DKIM in your email provider\'s admin settings. It gives you a record to add to your DNS.',
+  };
+  const fixBox = (label, value) => `<div class="fix"><span class="lbl">${label}</span><div class="snip"><p>${esc(value)}</p><button class="copy" type="button">Copy</button></div></div>`;
+  const row = (status, title, body, found) => {
+    const tag = { pass: 'PASS', warn2: 'CHECK', fail: 'FIX' }[status];
+    return `<div class="chkrow ${status}"><h3><span class="st">${tag}</span>${title}</h3>${body}${found ? `<code class="found">${esc(found)}</code>` : ''}</div>`;
+  };
+
+  async function check(domain, customSel) {
+    const R = $('report');
+    R.innerHTML = `<p class="muted">Checking ${esc(domain)}…</p>`;
+    let mx, spfRaw, dmarcRaw;
+    try {
+      [mx, spfRaw, dmarcRaw] = await Promise.all([dns(domain, 'MX'), dns(domain, 'TXT'), dns('_dmarc.' + domain, 'TXT')]);
+    } catch {
+      R.innerHTML = row('fail', 'Couldn\'t reach the DNS service', '<p>Your network or a browser extension blocked the lookup. Try again, or try from another network.</p>'); return;
+    }
+    if (mx.status === 3 && !spfRaw.answers.length) {
+      R.innerHTML = row('fail', `${esc(domain)} doesn't exist`, '<p>No DNS records found for this domain. Check the spelling, or finish registering it.</p>'); return;
+    }
+    const mxHosts = mx.answers.map(a => a.split(' ').pop().toLowerCase());
+    const prov = PROVIDERS.find(([re]) => mxHosts.some(h => re.test(h)));
+    const pKey = prov ? prov[1] : 'other', pName = prov ? prov[2] : null, pInc = prov ? prov[3] : 'include:YOUR-PROVIDER';
+
+    // DKIM: try the custom selector, else common ones
+    const sels = customSel ? [customSel] : ['google', 'selector1', 'selector2', 'zmail', 'zoho', 'default', 's1', 's2', 'k1', 'mail', 'dkim', 'smtp', 'mxvault'];
+    const dk = await Promise.all(sels.map(s => dns(`${s}._domainkey.${domain}`, 'TXT').then(r => [s, r.answers.map(txt).find(t => /(^|;)\s*p=/.test(t) || /v=DKIM1/i.test(t))]).catch(() => [s, null])));
+    const dkHit = dk.find(([, t]) => t);
+
+    const out = []; let score = 0;
+    // MX
+    if (mxHosts.length) { score += 20; out.push(row('pass', 'MX: you can receive replies', `<p>${pName ? `Mail is handled by ${pName}.` : 'Mail servers found.'}</p>`, mxHosts.join(', '))); }
+    else out.push(row('fail', 'MX: replies have nowhere to go', '<p>No MX records, so replies bounce. Add the MX records from your email provider. Inboxes also distrust domains that can\'t receive mail.</p>'));
+
+    // SPF
+    const spfs = spfRaw.answers.map(txt).filter(t => /^v=spf1(\s|$)/i.test(t));
+    const spfFix = `v=spf1 ${pInc} ~all`;
+    if (!spfs.length) {
+      out.push(row('fail', 'SPF: missing', `<p>Nothing says which servers may send for ${esc(domain)}. Add this TXT record at the root of the domain (host <b>@</b>).</p>` + fixBox('TXT record for @', spfFix)));
+    } else if (spfs.length > 1) {
+      out.push(row('fail', 'SPF: more than one record', '<p>Only one SPF record is allowed. With two, both fail. Merge them into one record and delete the others.</p>', spfs.join('\n')));
+    } else {
+      const spf = spfs[0], all = (spf.match(/[-~?+]?all\b/i) || [''])[0].toLowerCase();
+      const lookups = (spf.match(/\b(include:|a(?=[\s:\/]|$)|mx(?=[\s:\/]|$)|ptr|exists:|redirect=)/gi) || []).length;
+      const missingInc = prov && !spf.includes(pInc.split(':')[1]);
+      const problems = [];
+      if (all === '+all') problems.push(['fail', '<b>+all</b> lets anyone on the internet send as you. Change it to <b>~all</b>.']);
+      if (!all) problems.push(['warn2', 'There\'s no <b>~all</b> or <b>-all</b> at the end, so the record doesn\'t say what to do with other senders.']);
+      if (all === '?all') problems.push(['warn2', '<b>?all</b> is neutral and protects nothing. Use <b>~all</b>.']);
+      if (lookups > 10) problems.push(['fail', `About ${lookups} DNS lookups. SPF breaks above 10. Remove tools you no longer use.`]);
+      else if (lookups > 7) problems.push(['warn2', `About ${lookups} DNS lookups before counting nested includes. The limit is 10, so check it with a full SPF tester.`]);
+      if (missingInc) problems.push(['fail', `Your mail runs on ${pName}, but ${pName} isn't in the record, so your own emails can fail SPF.`]);
+      if (!problems.length) { score += 30; out.push(row('pass', 'SPF: set up', '<p>One record, a clear policy at the end, and within the lookup limit.</p>', spf)); }
+      else {
+        const worst = problems.some(p => p[0] === 'fail') ? 'fail' : 'warn2';
+        if (worst === 'warn2') score += 15;
+        let fixed = spf.replace(/\s[-~?+]?all\b/i, '').trim();
+        if (missingInc) fixed += ' ' + pInc;
+        fixed += ' ~all';
+        out.push(row(worst, 'SPF: needs a fix', problems.map(p => `<p>${p[1]}</p>`).join('') + fixBox('Suggested record (replace the old one, keep only one)', fixed), spf));
+      }
+    }
+
+    // DKIM
+    if (dkHit) {
+      const [sel, rec] = dkHit, empty = /(^|;)\s*p=\s*(;|$)/.test(rec);
+      if (empty) { score += 12; out.push(row('warn2', 'DKIM: key is switched off', `<p>The key at <b>${esc(sel)}._domainkey</b> is empty, which means it was revoked. Turn DKIM back on with your provider.</p><p>${DKIM_HELP[pKey]}</p>`)); }
+      else { score += 25; out.push(row('pass', 'DKIM: signing key found', `<p>Found a key at selector <b>${esc(sel)}</b>. Your provider can sign your emails.</p>`, rec.slice(0, 140) + (rec.length > 140 ? '…' : ''))); }
+    } else {
+      out.push(row('warn2', customSel ? `DKIM: nothing at selector "${esc(customSel)}"` : 'DKIM: not found with common selectors',
+        `<p>${customSel ? 'Check the selector name.' : 'DKIM might be missing, or your provider uses a selector this tool doesn\'t guess. If you know the selector, enter it above.'}</p><p>${DKIM_HELP[pKey]}</p>`));
+      score += 5;
+    }
+
+    // DMARC
+    const dmarcs = dmarcRaw.answers.map(txt).filter(t => /^v=DMARC1/i.test(t));
+    const rua = `rua=mailto:dmarc@${domain}`;
+    if (!dmarcs.length) {
+      out.push(row('fail', 'DMARC: missing', `<p>Gmail and Yahoo expect a DMARC record from anyone sending a lot of email. Start with this one: it only monitors, so it can't block your mail. Add it as a TXT record at host <b>_dmarc</b>.</p>` + fixBox('TXT record for _dmarc', `v=DMARC1; p=none; ${rua}`)));
+    } else if (dmarcs.length > 1) {
+      out.push(row('fail', 'DMARC: more than one record', '<p>Only one DMARC record is allowed. Keep one and delete the rest.</p>', dmarcs.join('\n')));
+    } else {
+      const d = dmarcs[0], p = ((d.match(/(?:^|;)\s*p=\s*(\w+)/i) || [])[1] || '').toLowerCase(), hasRua = /rua=/i.test(d);
+      if (p === 'quarantine' || p === 'reject') { score += 25; out.push(row('pass', `DMARC: policy is ${p}`, `<p>Failing mail gets ${p === 'reject' ? 'rejected' : 'sent to spam'}, which protects your domain from spoofing.${hasRua ? '' : ' Add a rua= address to get reports.'}</p>`, d)); }
+      else if (p === 'none') {
+        score += 18;
+        const next = d.replace(/p=\s*none/i, 'p=quarantine') + (hasRua ? '' : `; ${rua}`);
+        out.push(row('warn2', 'DMARC: monitoring only', '<p>p=none is fine for the first weeks. Once reports show your real mail passing, move to quarantine.</p>' + fixBox('Next step, after 2 to 4 clean weeks', next), d));
+      } else out.push(row('fail', 'DMARC: no valid policy', '<p>The record has no valid p= value, so receivers ignore it.</p>' + fixBox('TXT record for _dmarc', `v=DMARC1; p=none; ${rua}`), d));
+    }
+
+    const verdict = score >= 90 ? ['Ready to warm up', 'var(--win)', 'Your records are in place. Start warm-up and ramp up slowly.']
+      : score >= 60 ? ['Almost there', 'var(--gold)', 'Fix the items marked CHECK or FIX before you start sending.']
+      : ['Fix before sending', '#FF8A8A', 'Sending now would hurt this domain. Fix the items marked FIX first. Each one takes a few minutes.'];
+    R.innerHTML = `<div class="verdict"><span class="score" style="color:${verdict[1]}">${score}</span><div><b>${esc(domain)}: ${verdict[0]}</b><p>${verdict[2]} DNS changes can take up to an hour to show up here.</p></div></div>` + out.join('');
+    award();
+  }
+
+  $('check').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const inp = $('domain'), d = normalize(inp.value);
+    inp.setAttribute('aria-invalid', !d);
+    if (!d) { $('report').innerHTML = row('fail', 'That doesn\'t look like a domain', '<p>Type something like <b>acme.com</b> or <b>you@acme.com</b>.</p>'); return; }
+    inp.value = d;
+    const sel = $('selector').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    check(d, sel || null);
+  });
+})();
+</script>
+</body>
+</html>
