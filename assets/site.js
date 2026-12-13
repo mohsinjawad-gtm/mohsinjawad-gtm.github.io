@@ -213,6 +213,18 @@
 })();
 
 /* ---------- Pip the parrot: a guide with page-specific tips ---------- */
+/* Header: mobile menu and current-page highlight */
+(() => {
+  const hud = document.querySelector('.hud'), btn = hud && hud.querySelector('.menu-btn');
+  if (!hud) return;
+  const path = location.pathname;
+  hud.querySelectorAll('nav a').forEach(a => { const h = a.getAttribute('href'); if (h !== '/' && path.startsWith(h)) a.setAttribute('aria-current', 'page'); });
+  if (!btn) return;
+  const set = open => { hud.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; };
+  btn.addEventListener('click', () => set(!hud.classList.contains('open')));
+  hud.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
 (() => {
   const OFF = 'mj-pip-off', SEEN = 'mj-pip-seen';
   let off = false; try { off = !!localStorage.getItem(OFF); } catch {}
@@ -222,6 +234,7 @@
   const TIPS = {
     home: ['Squawk! I\'m <b>Pip</b>. Click me any time for a tip while you look around.',
       'Double-click me and I\'ll fly a lap. Squawk!',
+      'Want to talk to Mohsin? Press <b>✉ Email Mohsin</b> and I\'ll carry your message.',
       'Hit <b>Press start</b> on the demo to watch one lead go through a whole workflow.',
       'Everything here is free. No email gate. I checked.',
       'New: build your outbound stack in 4 questions with the <a href="/tools/stack-builder/">stack builder</a>.',
@@ -243,12 +256,12 @@
   };
   const key = path.includes('stack-builder') ? 'stack' : path.includes('cold-email-planner') ? 'planner' : (TIPS[page] ? page : 'hub');
   const tips = TIPS[key];
-  const hero = page === 'home' && document.querySelector('.hero');
+  const hero = null;  // Pip is always pinned to the corner now
 
   const wrap = document.createElement('div');
   wrap.className = 'pip' + (hero ? ' perch' : '');
   wrap.innerHTML = `
-<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><br><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-hide" type="button">Hide Pip</button><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
+<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><div class="pip-actions"><button class="pip-mail" type="button">✉ EMAIL MOHSIN</button><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-hide" type="button">Hide Pip</button></div><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
 <span class="pip-perchbar" aria-hidden="true"></span>
 <button class="pip-bird" type="button" aria-label="Pip the parrot. Click for a tip.">
 <svg viewBox="0 0 120 140" aria-hidden="true">
@@ -284,6 +297,7 @@
       <ellipse class="pip-lid" cx="38" cy="38" rx="7" ry="7.5" fill="#E5392B"/>
       <g class="pip-jaw"><path d="M23 47 C16 48 14 53 18 56 C23 55 27 52 27 48 Z" fill="#D8CBA8"/></g>
       <path d="M25 35 C14 35 7 44 10 55 C12 50 16 47 23 47 C25 44 27 40 25 35 Z" fill="#FFF4D6"/>
+      <g class="pip-letter" transform="rotate(-12 10 60)"><rect x="-4" y="52" width="24" height="16" fill="#fff"/><path d="M-4 53 L8 61 L20 53" fill="none" stroke-width="1.6"/><circle cx="8" cy="64" r="2" fill="#E5392B" stroke="none"/></g>
     </g>
   </g>
 </svg></button>`;
@@ -351,6 +365,32 @@
     ], { duration: 1300, easing: 'cubic-bezier(.5,0,.4,1)' });
     a.onfinish = () => { wrap.classList.remove('flying'); busy = false; puff(); };
   }
+  const MAIL = 'mailto:mohsin.salespro@gmail.com?subject=Hi%20Mohsin%20(via%20Pip)';
+  function openMail() { const l = document.createElement('a'); l.href = MAIL; document.body.appendChild(l); l.click(); l.remove(); }
+  wrap.querySelector('.pip-mail').addEventListener('click', () => {
+    window.mjAward && window.mjAward('contact');
+    if (still || !bird.animate) { openMail(); return; }
+    bird.getAnimations().forEach(x => x.cancel()); wrap.classList.remove('flying');
+    busy = true; bubble.hidden = true; wrap.classList.add('mail', 'flying');
+    const go = bird.animate([
+      { transform: 'translate(0,0) scaleX(1)' },
+      { transform: 'translate(20px,-40px) scaleX(-1) rotate(-12deg)', offset: .2 },
+      { transform: `translate(${Math.min(innerWidth * .7, 900)}px, ${-innerHeight}px) scaleX(-1) rotate(-20deg)` },
+    ], { duration: 1100, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' });
+    go.onfinish = () => {
+      openMail();
+      setTimeout(() => {
+        wrap.classList.remove('mail');
+        const back = bird.animate([
+          { transform: `translate(${-160}px, ${-innerHeight * .6}px) scaleX(-1) rotate(10deg)` },
+          { transform: 'translate(0,-30px) scaleX(-1) rotate(4deg)', offset: .8 },
+          { transform: 'translate(0,0) scaleX(1)' },
+        ], { duration: 1300, easing: 'cubic-bezier(.2,.6,.3,1)' });
+        go.cancel();
+        back.onfinish = () => { wrap.classList.remove('flying'); busy = false; puff(); };
+      }, 1400);
+    };
+  });
   bird.addEventListener('dblclick', e => { e.preventDefault(); fly(); });
   wrap.querySelector('.pip-flybtn').addEventListener('click', fly);
   // Celebrate every achievement toast with a loop-the-loop
