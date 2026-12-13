@@ -21,6 +21,9 @@ Open to GTM Engineer and automation roles and to project builds. Remote, working
 - [Cold email launch planner](https://mohsinjawad-gtm.github.io/tools/cold-email-planner/): Works out how many sending domains and inboxes a cold email volume needs, the monthly cost and warm-up dates, and checks a domain's SPF, DKIM, DMARC and MX records with copy-paste fixes. Free, no signup.
 - [Outbound stack builder](https://mohsinjawad-gtm.github.io/tools/stack-builder/): A 4-question game that recommends one tool per outbound job (lead finding, enrichment, verification, inboxes, sending, LinkedIn, automation, CRM) from 31 tools including Apollo, Clay, Instantly, Smartlead, lemlist, HeyReach and RB2B, with a plain glossary of each tool. Free, no affiliate links.
 
+## Story
+- [My story](https://mohsinjawad-gtm.github.io/story/): How Mohsin went from Senior SDR to Sales Manager to GTM automation engineer, and the rules that sales background puts into every build: sourced research, a person approves every send, odd cases flagged.
+
 ## Hire
 - [Hire Mohsin Jawad](https://mohsinjawad-gtm.github.io/hire/): Full-time GTM Engineer roles or single automation builds (lead sourcing and scoring, research briefs, reply handling), with how a build works.
 
