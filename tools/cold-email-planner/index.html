@@ -26,20 +26,27 @@
 <header class="hud">
   <div class="wrap">
     <a class="brand" href="/">Mohsin Jawad</a>
-    <nav aria-label="Main" id="mainnav">
-      <a href="/tools/">Free tools</a>
-      <a href="/workflows/">Workflows</a>
-      <a href="/cheatsheets/">Cheat sheets</a>
-      <a class="nav-hire" href="/hire/">Hire me</a>
+    <nav aria-label="Main" class="mainnav">
+      <div class="free-wrap">
+        <button class="free-btn" type="button" aria-expanded="false" aria-controls="freebox" aria-label="Free tools, workflows and cheat sheets">FREE <b aria-hidden="true">?</b></button>
+        <div class="freebox" id="freebox" hidden>
+          <a href="/tools/stack-builder/"><span class="ftag">GAME</span><span>Stack builder<small>4 questions, your tool stack</small></span></a>
+          <a href="/tools/cold-email-planner/"><span class="ftag">TOOL</span><span>Cold email planner<small>Inboxes, cost and a DNS check</small></span></a>
+          <a href="/workflows/"><span class="ftag">N8N</span><span>5 free workflows<small>Import and run today</small></span></a>
+          <a href="/cheatsheets/"><span class="ftag">PDF</span><span>3 cheat sheets<small>Copy, paste, print</small></span></a>
+          <a class="fall" href="/tools/">See all free stuff</a>
+          <a class="fstory" href="/story/">My story</a>
+        </div>
+      </div>
+      <a class="story-link" href="/story/">My story</a>
     </nav>
-    <div class="xp" aria-label="Your progress on this site">
+    <a class="btn btn-main hire" href="/hire/">Hire me</a>
+    <div class="xp" hidden>
       <span class="xp-lvl">LVL 1</span>
       <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
       <span class="xp-num">0 XP</span>
-      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span><span class="sr" style="position:absolute;left:-999px">achievements</span></button>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span></button>
     </div>
-    <a class="btn btn-main hire" href="/hire/">Hire me</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
   </div>
 </header>
 <div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
