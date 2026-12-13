@@ -221,6 +221,7 @@
   const page = document.body.dataset.page || '', path = location.pathname;
   const TIPS = {
     home: ['Squawk! I\'m <b>Pip</b>. Click me any time for a tip while you look around.',
+      'Double-click me and I\'ll fly a lap. Squawk!',
       'Hit <b>Press start</b> on the demo to watch one lead go through a whole workflow.',
       'Everything here is free. No email gate. I checked.',
       'New: build your outbound stack in 4 questions with the <a href="/tools/stack-builder/">stack builder</a>.',
@@ -247,11 +248,13 @@
   const wrap = document.createElement('div');
   wrap.className = 'pip' + (hero ? ' perch' : '');
   wrap.innerHTML = `
-<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><br><button class="pip-next" type="button">NEXT TIP</button><button class="pip-hide" type="button">Hide Pip</button><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
+<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><br><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-hide" type="button">Hide Pip</button><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
+<span class="pip-perchbar" aria-hidden="true"></span>
 <button class="pip-bird" type="button" aria-label="Pip the parrot. Click for a tip.">
 <svg viewBox="0 0 120 140" aria-hidden="true">
   <defs><pattern id="pipdots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#17140F" opacity=".35"/></pattern></defs>
   <g class="pip-body" stroke="#17140F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <g class="pip-wing-back"><path d="M62 70 C60 44 72 24 94 14 C92 26 92 34 86 42 C94 42 98 46 96 52 C88 56 80 60 72 74 Z" fill="#0F6B3C"/></g>
     <g class="pip-tail">
       <path d="M76 98 C84 118 86 136 81 158 L90 158 C95 134 93 116 87 96 Z" fill="#2F6FE4"/>
       <path d="M85 95 C96 113 101 131 100 152 L108 150 C108 128 101 109 93 92 Z" fill="#E5392B"/>
@@ -259,19 +262,25 @@
     </g>
     <path d="M40 70 C34 92 46 112 66 114 C86 114 96 98 92 80 C88 62 70 54 56 56 C48 58 42 63 40 70 Z" fill="#22A35A"/>
     <path d="M45 78 C44 96 53 107 63 109 C57 100 54 90 55 77 Z" fill="#8BD86E" stroke="none"/>
-    <path d="M52 110 C52 116 56 119 61 118 M64 111 C64 117 68 120 73 119" fill="none" stroke="#5E574A" stroke-width="4.2"/>
+    <path class="pip-feet" d="M52 110 C52 116 56 119 61 118 M64 111 C64 117 68 120 73 119" fill="none" stroke="#5E574A" stroke-width="4.2"/>
     <g class="pip-wing">
       <path d="M64 64 C86 64 98 84 93 108 C83 103 72 93 64 79 Z" fill="#16804A"/>
       <path d="M64 64 C86 64 98 84 93 108 C83 103 72 93 64 79 Z" fill="url(#pipdots)" stroke="none"/>
       <path d="M72 80 C78 86 84 94 88 102 M70 72 C78 76 86 84 91 94" fill="none" stroke-width="1.8"/>
     </g>
+    <g class="pip-wing-open">
+      <path d="M64 70 C64 42 80 20 108 10 C104 24 104 32 96 42 C106 42 110 48 107 55 C97 58 88 62 80 76 Z" fill="#16804A"/>
+      <path d="M64 70 C64 42 80 20 108 10 C104 24 104 32 96 42 C106 42 110 48 107 55 C97 58 88 62 80 76 Z" fill="url(#pipdots)" stroke="none"/>
+      <path d="M74 56 C82 44 92 34 102 26 M78 64 C88 56 96 52 104 50" fill="none" stroke-width="1.8"/>
+    </g>
     <g class="pip-head">
+      <path d="M44 25 C44 14 49 8 55 8 C51 12 50 17 51 23 Z" fill="#E5392B"/>
       <path d="M48 26 C51 15 59 11 65 15 C59 17 55 21 55 27 Z" fill="#E5392B"/>
       <circle cx="43" cy="42" r="20" fill="#E5392B"/>
       <path d="M30 52 C36 60 50 62 58 56" fill="none" stroke="#17140F" stroke-width="1.6" opacity=".5"/>
       <ellipse cx="38" cy="38" rx="7" ry="7.5" fill="#FFF4D6"/>
-      <circle cx="36.4" cy="38.4" r="3.1" fill="#17140F" stroke="none"/>
-      <circle cx="35.3" cy="37.2" r="1" fill="#fff" stroke="none"/>
+      <g class="pip-pupil"><circle cx="37" cy="38.4" r="3.1" fill="#17140F" stroke="none"/><circle cx="35.9" cy="37.2" r="1" fill="#fff" stroke="none"/></g>
+      <ellipse cx="46" cy="50" rx="4.5" ry="3" fill="#FF9BB0" stroke="none" opacity=".8"/>
       <ellipse class="pip-lid" cx="38" cy="38" rx="7" ry="7.5" fill="#E5392B"/>
       <g class="pip-jaw"><path d="M23 47 C16 48 14 53 18 56 C23 55 27 52 27 48 Z" fill="#D8CBA8"/></g>
       <path d="M25 35 C14 35 7 44 10 55 C12 50 16 47 23 47 C25 44 27 40 25 35 Z" fill="#FFF4D6"/>
@@ -297,6 +306,68 @@
   wrap.querySelector('.pip-next').addEventListener('click', () => say(i + 1, true));
   wrap.querySelector('.pip-hide').addEventListener('click', () => { try { localStorage.setItem(OFF, '1'); } catch {} wrap.remove(); });
   wrap.querySelector('.pip-x').addEventListener('click', () => { bubble.hidden = true; clearTimeout(hideTimer); });
+
+  /* ---------- Flight, celebrations, eye tracking ---------- */
+  const bird = wrap.querySelector('.pip-bird'), pupil = wrap.querySelector('.pip-pupil');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const perched = !!hero;
+  let busy = false;
+  function puff() {
+    const r = bird.getBoundingClientRect(), cols = ['#22A35A', '#E5392B', '#2F6FE4', '#FFD21F'];
+    for (let k = 0; k < 5; k++) {
+      const f = document.createElement('span'); f.className = 'pip-feather';
+      f.style.left = (r.left + r.width * (.35 + Math.random() * .4)) + 'px'; f.style.top = (r.top + r.height * .5) + 'px';
+      f.style.background = cols[k % 4]; f.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); f.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+      document.body.appendChild(f); setTimeout(() => f.remove(), 1300);
+    }
+  }
+  function fly() {
+    if (busy || still || !bird.animate) return; busy = true;
+    bubble.hidden = true; wrap.classList.add('flying');
+    const dir = perched ? -1 : 1;
+    const dx = Math.min(innerWidth * .55, 720) * dir, dy = -Math.min(innerHeight * .42, perched ? 300 : 380);
+    const out = dir > 0 ? -1 : 1;   // Pip faces left; flip to face the way he flies
+    const t = (x, y, sx, r) => `translate(${x}px, ${y}px) scaleX(${sx}) rotate(${r}deg)`;
+    const a = bird.animate([
+      { transform: t(0, 0, 1, 0) },
+      { transform: t(dx * .06, -40, out, -10), offset: .08 },
+      { transform: t(dx * .5, dy * 1.05, out, -6), offset: .4 },
+      { transform: t(dx, dy * .7, out, 4), offset: .52 },
+      { transform: t(dx * 1.04, dy * .78, -out, -4), offset: .58 },
+      { transform: t(dx * .45, dy * .95, -out, -6), offset: .8 },
+      { transform: t(dx * .04, -36, -out, 6), offset: .94 },
+      { transform: t(0, 0, 1, 0) },
+    ], { duration: 4400, easing: 'cubic-bezier(.45,.05,.4,1)' });
+    a.onfinish = () => { wrap.classList.remove('flying'); busy = false; puff(); wrap.classList.add('flap'); setTimeout(() => wrap.classList.remove('flap'), 700); };
+  }
+  function loop() {
+    if (busy || still || !bird.animate) return; busy = true;
+    wrap.classList.add('flying');
+    const a = bird.animate([
+      { transform: 'translate(0,0) rotate(0deg)' },
+      { transform: 'translate(0,-70px) rotate(-120deg)', offset: .35 },
+      { transform: 'translate(-30px,-110px) rotate(-240deg)', offset: .65 },
+      { transform: 'translate(0,0) rotate(-360deg)' },
+    ], { duration: 1300, easing: 'cubic-bezier(.5,0,.4,1)' });
+    a.onfinish = () => { wrap.classList.remove('flying'); busy = false; puff(); };
+  }
+  bird.addEventListener('dblclick', e => { e.preventDefault(); fly(); });
+  wrap.querySelector('.pip-flybtn').addEventListener('click', fly);
+  // Celebrate every achievement toast with a loop-the-loop
+  const toasts = document.querySelector('.toasts');
+  if (toasts) new MutationObserver(m => { if (m.some(r => r.addedNodes.length)) setTimeout(loop, 250); }).observe(toasts, { childList: true });
+  // Take a lap now and then, only when the page is visible and nothing is open
+  (function idle() { setTimeout(() => { if (!document.hidden && bubble.hidden && !bird.matches(':hover')) fly(); idle(); }, 40000 + Math.random() * 35000); })();
+  // The eye follows the pointer
+  let raf = 0;
+  addEventListener('pointermove', e => {
+    if (raf || busy) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0; const r = bird.getBoundingClientRect();
+      const ex = r.left + r.width * .31, ey = r.top + r.height * .27, ang = Math.atan2(e.clientY - ey, e.clientX - ex);
+      pupil.style.transform = `translate(${(Math.cos(ang) * 2.4).toFixed(2)}px, ${(Math.sin(ang) * 2.4).toFixed(2)}px)`;
+    });
+  }, { passive: true });
 
   let seen = {}; try { seen = JSON.parse(sessionStorage.getItem(SEEN)) || {}; } catch {}
   if (!seen[key] && innerWidth > 760) {
