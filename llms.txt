@@ -16,6 +16,11 @@ Open to GTM Engineer and automation roles and to project builds. Remote, working
 - [Hiring-signal radar](https://mohsinjawad-gtm.github.io/workflows/hiring-signal-radar/): Finds companies hiring for roles you care about and tells you who to email, why now and what to say.
 - [Reddit intent radar](https://mohsinjawad-gtm.github.io/workflows/reddit-intent-radar/): Catches people asking for a tool or venting about a competitor, with a helpful reply idea.
 
+## Free cheat sheets
+- [Cold email first lines](https://mohsinjawad-gtm.github.io/cheatsheets/cold-email-first-lines/): Copy-paste opening lines for cold email, sorted by buying signal.
+- [Upwork proposals](https://mohsinjawad-gtm.github.io/cheatsheets/upwork-proposals/): Proposal openers, a full template, profile headline formulas and what to avoid.
+- [GTM tool stack map](https://mohsinjawad-gtm.github.io/cheatsheets/gtm-tool-stack/): Which tool for which outbound job, free plans, and 3 starter stacks.
+
 ## Other free resources
 - [GTM automation toolkit](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit): all workflows, prompts and playbooks
 - [Signal cheat sheet](https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/playbooks/signal-cheatsheet.md)
