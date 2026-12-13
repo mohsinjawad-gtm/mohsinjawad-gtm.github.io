@@ -417,41 +417,97 @@
     });
   }, { passive: true });
 
-  /* ---------- Placement: big on the banner or title, small on the header ---------- */
-  const hud = document.querySelector('.hud');
-  const anchorFor = small => small ? document.querySelector('.hero .press') : (document.querySelector('.hero h1') || document.querySelector('.page .answer') || document.querySelector('.page h1'));
-  let mode = '', morphT, placing = 0;
+  /* ---------- Placement: two homes (a ledge or branch on the page, a nest on the header) and a real flight between them ---------- */
+  const hud = document.querySelector('.hud'), hwrap = hud && hud.querySelector('.wrap');
+  const nest = document.createElement('span'); nest.className = 'pip-nest'; nest.setAttribute('aria-hidden', 'true');
+  if (hwrap) hwrap.appendChild(nest);
+  const isBox = e => {
+    if (e.matches('a, button, input, label, span, .btn, .tag, svg, svg *')) return false;
+    const cs = getComputedStyle(e), bg = cs.backgroundColor;
+    return parseFloat(cs.borderTopWidth) >= 1.5 || (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg));
+  };
+  let spot = null;   // where big Pip lives on this page: {el, kind: 'ledge' | 'branch'}
+  function findSpot() {
+    const small = innerWidth <= 760;
+    if (document.querySelector('.hero')) { const el = small ? document.querySelector('.hero .press') : document.querySelector('.hero h1'); return el ? { el, kind: 'branch' } : null; }
+    if (small) return null;
+    const start = document.querySelector('.page .answer') || document.querySelector('.page h1');
+    if (!start) return null;
+    const main = start.closest('main') || document.body, wrapW = Math.min(innerWidth, 1160) - 48, sb = start.getBoundingClientRect().bottom + scrollY;
+    const tw = document.createTreeWalker(main, NodeFilter.SHOW_ELEMENT); tw.currentNode = start;
+    let e = tw.nextSibling() || tw.nextNode();
+    while (e) {
+      const r = e.getBoundingClientRect(), top = r.top + scrollY;
+      if (top > sb + 360) break;
+      if (r.width >= wrapW * .5 && r.height >= 60 && !start.contains(e) && isBox(e)) {
+        return top < innerHeight - 40 ? { el: e, kind: 'ledge' } : { el: start, kind: 'branch' };
+      }
+      e = tw.nextNode();
+    }
+    return { el: start, kind: 'branch' };
+  }
+  const size = (big, small) => big ? (small ? 96 : 150) : (small ? 40 : 52);
+  function target(big, small) {
+    const pw = size(big, small), ph = pw * 140 / 120, feet = ph * 116 / 140;
+    if (big) {
+      const r = spot.el.getBoundingClientRect(), cw = Math.min(innerWidth, 1160), right = (innerWidth + cw) / 2 - (small ? 12 : 24);
+      if (spot.kind === 'ledge') return { x: r.right - pw - 28, y: r.top - feet + 2, pw, ph };
+      const x = right - pw - (small ? 0 : 24);
+      return { x, y: r.bottom - feet + 10, pw, ph, reach: innerWidth - (x + pw) };
+    }
+    const n = nest.getBoundingClientRect();
+    return { x: n.left + n.width / 2 - pw * .42, y: n.top - feet + 1, pw, ph };
+  }
+  let mode = '', placing = 0, flight = null;
+  function apply(t, big) {
+    wrap.classList.toggle('big', big); wrap.classList.toggle('mini', !big);
+    wrap.classList.toggle('on-branch', big && spot.kind === 'branch');
+    if (hud) hud.classList.toggle('pip-home', !big);
+    if (t.reach != null) wrap.style.setProperty('--reach', Math.round(t.reach) + 'px');
+    wrap.style.left = Math.round(t.x) + 'px'; wrap.style.top = Math.round(t.y) + 'px';
+  }
+  function flyTo(from, to, big) {
+    bird.getAnimations().forEach(a => a.cancel()); busy = true; bubble.hidden = true;
+    wrap.classList.remove('on-branch');
+    wrap.classList.toggle('big', big); wrap.classList.toggle('mini', !big);
+    wrap.classList.add('flying', 'travel'); wrap.classList.toggle('face-r', to.x > from.x + 20);
+    const px = v => Math.round(v) + 'px', k = (x, y, w, h, o) => ({ left: px(x), top: px(y), width: px(w), height: px(h), offset: o });
+    const mx = (from.x + to.x) / 2 - 90, my = (from.y + to.y) / 2 - 60, mw = (from.pw + to.pw) / 2, mh = (from.ph + to.ph) / 2;
+    flight = wrap.animate([
+      k(from.x, from.y, from.pw, from.ph, 0),
+      k(from.x - 6, from.y - 18, from.pw, from.ph, .14),
+      k(mx, my, mw, mh, .55),
+      k(to.x, to.y - 14, to.pw, to.ph, .86),
+      k(to.x, to.y, to.pw, to.ph, 1),
+    ], { duration: 900, easing: 'cubic-bezier(.45,.05,.35,1)' });
+    apply(to, big); wrap.classList.remove('on-branch');
+    flight.onfinish = flight.oncancel = () => {
+      flight = null; busy = false; wrap.classList.remove('flying', 'travel', 'face-r');
+      wrap.classList.add('flap'); setTimeout(() => wrap.classList.remove('flap'), 500);
+      if (bird.animate) bird.animate([{ transform: 'scaleY(.86) translateY(4px)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
+      place();
+    };
+  }
   function place() {
     placing = 0;
+    if (flight) return;
     const small = innerWidth <= 760, hb = hud ? hud.getBoundingClientRect().bottom : 0;
-    const anchorEl = anchorFor(small), ar = anchorEl && anchorEl.getBoundingClientRect();
-    const big = !!ar && ar.bottom > hb + (small ? 40 : 130);
+    let big = false, t;
+    if (spot && spot.el.isConnected) { t = target(true, small); big = t.y > hb + 6; }
+    if (!big) t = target(false, small);
     const m = big ? 'big' : 'mini';
-    if (m !== mode) {
-      if (mode) { wrap.classList.add('morph'); clearTimeout(morphT); morphT = setTimeout(() => wrap.classList.remove('morph'), 650); }
-      wrap.classList.toggle('big', big); wrap.classList.toggle('mini', !big); mode = m;
-      if (!bubble.hidden) bubble.hidden = true;
+    if (mode && m !== mode && !still && wrap.animate) {
+      const r = wrap.getBoundingClientRect();
+      mode = m; flyTo({ x: r.left, y: r.top, pw: r.width, ph: r.height }, t, big); return;
     }
-    const pw = big ? (small ? 96 : 150) : (small ? 42 : 52), ph = pw * 140 / 120, feet = ph * 116 / 140;
-    let x, y;
-    if (big) {
-      wrap.classList.add('on-title');
-      const cw = Math.min(innerWidth, 1160), right = (innerWidth + cw) / 2 - (small ? 12 : 24);
-      x = right - pw - (small ? 0 : 24);
-      y = Math.min(ar.bottom - feet + 10, innerHeight - ph - 8);
-    } else {
-      const nav = document.querySelector('.mainnav'), brand = document.querySelector('.brand');
-      const nl = nav ? nav.getBoundingClientRect().left : innerWidth / 2, brr = brand ? brand.getBoundingClientRect().right : 0;
-      x = nl - pw - (small ? 6 : 18);
-      if (x < brr + 4) x = innerWidth - pw - 4;
-      y = hb - feet - 1;
-    }
-    wrap.style.left = Math.round(x) + 'px'; wrap.style.top = Math.round(y) + 'px';
-    wrap.classList.add('ready');
+    if (m !== mode && !bubble.hidden) bubble.hidden = true;
+    mode = m; apply(t, big); wrap.classList.add('ready');
   }
   const queue = () => { if (!placing) placing = requestAnimationFrame(place); };
-  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
-  if (document.fonts) document.fonts.ready.then(queue);
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', () => { spot = findSpot(); queue(); });
+  spot = findSpot();
+  if (document.fonts) document.fonts.ready.then(() => { spot = findSpot(); queue(); });
   place();
 
   let seen = {}; try { seen = JSON.parse(sessionStorage.getItem(SEEN)) || {}; } catch {}
