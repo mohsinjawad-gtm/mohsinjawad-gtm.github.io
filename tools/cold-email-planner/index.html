@@ -360,14 +360,18 @@
       if (all === '?all') problems.push(['warn2', '<b>?all</b> is neutral and protects nothing. Use <b>~all</b>.']);
       if (lookups > 10) problems.push(['fail', `About ${lookups} DNS lookups. SPF breaks above 10. Remove tools you no longer use.`]);
       else if (lookups > 7) problems.push(['warn2', `About ${lookups} DNS lookups before counting nested includes. The limit is 10, so check it with a full SPF tester.`]);
-      if (missingInc) problems.push(queue.length ? ['warn2', `Your mail runs on ${pName}, and this tool couldn't find ${pName} within the first 10 linked records. Check it with a full SPF tester.`] : ['fail', `Your mail runs on ${pName}, but ${pName} isn't in the record, so your own emails can fail SPF.`]);
+      const hasIps = /\bip[46]:/i.test(top + ' ' + nested);
+      if (missingInc) problems.push(queue.length ? ['warn2', `Your mail runs on ${pName}, and this tool couldn't find ${pName} within the first 10 linked records. Check it with a full SPF tester.`]
+        : hasIps ? ['warn2', `Your mail runs on ${pName}, but the record doesn't include ${pName}'s SPF record. If you list its IP addresses directly instead, that works until they change, so including <b>${pInc.split(':')[1]}</b> is safer.`]
+        : ['fail', `Your mail runs on ${pName}, but ${pName} isn't in the record, so your own emails can fail SPF.`]);
       if (!problems.length) { score += 30; out.push(row('pass', 'SPF: set up', '<p>One record, a clear policy at the end, and within the lookup limit.</p>', spf)); }
       else {
         const worst = problems.some(p => p[0] === 'fail') ? 'fail' : 'warn2';
         if (worst === 'warn2') score += 15;
         let fixed = spf.replace(/\s[-~?+]?all\b/i, '').trim();
-        if (missingInc && !queue.length) fixed = redir ? fixed.replace(/\s*redirect=\S+/i, '') + ` include:${redir} ${pInc}` : fixed + ' ' + pInc;
-        if (!redir || missingInc || all === '+all' || all === '?all') fixed += ' ~all';
+        if (missingInc && !queue.length && !hasIps) fixed = redir ? fixed.replace(/\s*redirect=\S+/i, '') + ` include:${redir} ${pInc}` : fixed + ' ' + pInc;
+        const addInc = missingInc && !queue.length && !hasIps;
+        if (!redir || addInc) fixed += (all === '-all' ? ' -all' : ' ~all');
         const changed = fixed.replace(/\s+/g, ' ').trim() !== spf.replace(/\s+/g, ' ').trim();
         out.push(row(worst, worst === 'fail' ? 'SPF: needs a fix' : 'SPF: worth a look', problems.map(p => `<p>${p[1]}</p>`).join('') + (changed ? fixBox('Suggested record (replace the old one, keep only one)', fixed) : ''), spf + (redirSpf ? `\n→ ${redir}: ${redirSpf}` : '')));
       }
