@@ -341,8 +341,15 @@
       const redir = (spf.match(/\bredirect=(\S+)/i) || [])[1];
       const redirSpf = redir ? await getSpf(redir) : '';
       const top = spf + ' ' + redirSpf;
-      const incs = [...top.matchAll(/\binclude:(\S+)/gi)].map(m => m[1]).slice(0, 10);
-      const nested = (await Promise.all(incs.map(getSpf))).join(' ');
+      // Walk include: chains breadth-first, at most 10 records (SPF's own lookup limit)
+      const seen = new Set(), queue = [...top.matchAll(/\binclude:(\S+)/gi)].map(m => m[1]);
+      let nested = '', budget = 10;
+      while (queue.length && budget > 0) {
+        const batch = queue.splice(0, budget).filter(n => !seen.has(n)); batch.forEach(n => seen.add(n)); budget -= batch.length;
+        const recs = await Promise.all(batch.map(getSpf));
+        for (const r of recs) { nested += ' ' + r; for (const m of r.matchAll(/\b(?:include:|redirect=)(\S+)/gi)) if (!seen.has(m[1])) queue.push(m[1]); }
+      }
+      const incs = [...seen];
       const all = ((redir && !/[-~?+]?all\b/i.test(spf) ? redirSpf : spf).match(/[-~?+]?all\b/i) || [''])[0].toLowerCase();
       const lookups = (top.match(/\b(include:|a(?=[\s:\/]|$)|mx(?=[\s:\/]|$)|ptr|exists:|redirect=)/gi) || []).length;
       const PMATCH = { google: /_spf\.google\.com|_netblocks\d*\.google\.com/i, microsoft: /spf\.protection\.outlook\.com/i, zoho: /zoho/i };
@@ -353,13 +360,13 @@
       if (all === '?all') problems.push(['warn2', '<b>?all</b> is neutral and protects nothing. Use <b>~all</b>.']);
       if (lookups > 10) problems.push(['fail', `About ${lookups} DNS lookups. SPF breaks above 10. Remove tools you no longer use.`]);
       else if (lookups > 7) problems.push(['warn2', `About ${lookups} DNS lookups before counting nested includes. The limit is 10, so check it with a full SPF tester.`]);
-      if (missingInc) problems.push(['fail', `Your mail runs on ${pName}, but ${pName} isn't in the record, so your own emails can fail SPF.`]);
+      if (missingInc) problems.push(queue.length ? ['warn2', `Your mail runs on ${pName}, and this tool couldn't find ${pName} within the first 10 linked records. Check it with a full SPF tester.`] : ['fail', `Your mail runs on ${pName}, but ${pName} isn't in the record, so your own emails can fail SPF.`]);
       if (!problems.length) { score += 30; out.push(row('pass', 'SPF: set up', '<p>One record, a clear policy at the end, and within the lookup limit.</p>', spf)); }
       else {
         const worst = problems.some(p => p[0] === 'fail') ? 'fail' : 'warn2';
         if (worst === 'warn2') score += 15;
         let fixed = spf.replace(/\s[-~?+]?all\b/i, '').trim();
-        if (missingInc) fixed = redir ? fixed.replace(/\s*redirect=\S+/i, '') + ` include:${redir} ${pInc}` : fixed + ' ' + pInc;
+        if (missingInc && !queue.length) fixed = redir ? fixed.replace(/\s*redirect=\S+/i, '') + ` include:${redir} ${pInc}` : fixed + ' ' + pInc;
         if (!redir || missingInc || all === '+all' || all === '?all') fixed += ' ~all';
         const changed = fixed.replace(/\s+/g, ' ').trim() !== spf.replace(/\s+/g, ' ').trim();
         out.push(row(worst, worst === 'fail' ? 'SPF: needs a fix' : 'SPF: worth a look', problems.map(p => `<p>${p[1]}</p>`).join('') + (changed ? fixBox('Suggested record (replace the old one, keep only one)', fixed) : ''), spf + (redirSpf ? `\n→ ${redir}: ${redirSpf}` : '')));
