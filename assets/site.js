@@ -312,7 +312,7 @@
     wrap.querySelector('.ps-l').textContent = `${(q('.xp-lvl')?.textContent || 'LVL 1').trim()} · ★ ${q('.trophy .count')?.textContent || '0/16'}`;
     wrap.querySelector('.ps-x').textContent = q('.xp-num')?.textContent || '';
     wrap.querySelector('.ps-bar i').style.width = q('.xp-fill')?.style.width || '0';
-    bubble.hidden = false;
+    bubble.hidden = false; if (typeof chirpEl !== 'undefined') chirpEl.hidden = true;
     bubble.style.translate = '0 0';
     const br = bubble.getBoundingClientRect();
     const shift = br.left < 8 ? 8 - br.left : br.right > innerWidth - 8 ? innerWidth - 8 - br.right : 0;
@@ -329,6 +329,42 @@
   wrap.querySelector('.pip-achv').addEventListener('click', e => { e.stopPropagation(); document.querySelector('.trophy')?.click(); });
   wrap.querySelector('.pip-hide').addEventListener('click', () => { try { localStorage.setItem(OFF, '1'); } catch {} wrap.remove(); });
   wrap.querySelector('.pip-x').addEventListener('click', () => { bubble.hidden = true; clearTimeout(hideTimer); });
+
+  /* ---------- Chirps: short sales advice and squawks ---------- */
+  const SQUAWK = ['Squawk!', 'Quaak quaak!', 'Squawk! Nice scroll.', 'Quaak!'];
+  const ADVICE = [
+    'Quaak! Research first, pitch second.',
+    'One email, one ask.',
+    'Squawk! Lead with their problem, not your product.',
+    'Short emails get read.',
+    'Follow up. Silence isn\'t a no.',
+    'Quaak! Write like you talk.',
+    'Ask a question, then listen.',
+    'Personalize the first line, not the whole email.',
+    'Squawk! Clean data beats more data.',
+    'Book the next step before you hang up.',
+    'Warm up new inboxes before you send.',
+    'Quaak quaak! Check SPF, DKIM and DMARC first.',
+    'A person should read it before it\'s sent.',
+    'Squawk! Pipeline is a daily habit.',
+  ];
+  const chirpEl = document.createElement('button');
+  chirpEl.type = 'button'; chirpEl.className = 'pip-chirp'; chirpEl.hidden = true; chirpEl.tabIndex = -1; chirpEl.setAttribute('aria-hidden', 'true');
+  wrap.appendChild(chirpEl);
+  let chirpT, adv = Math.floor(Math.random() * ADVICE.length);
+  function chirp(msg, ms = 4600) {
+    if (!wrap.isConnected || !bubble.hidden || wrap.classList.contains('travel') || document.hidden) return;
+    if (document.querySelector('#freebox:not([hidden])')) return;
+    chirpEl.textContent = msg; chirpEl.hidden = false;
+    chirpEl.style.animation = 'none'; void chirpEl.offsetWidth; chirpEl.style.animation = '';
+    wrap.classList.add('talk'); clearTimeout(talkTimer); talkTimer = setTimeout(() => wrap.classList.remove('talk'), 1100);
+    clearTimeout(chirpT); chirpT = setTimeout(() => { chirpEl.hidden = true; }, ms);
+  }
+  chirpEl.addEventListener('click', () => { chirpEl.hidden = true; say(i, true); });
+  (function chatter(first) {
+    setTimeout(() => { chirp(first ? 'Quaak quaak! Click me for tips.' : ADVICE[adv++ % ADVICE.length]); chatter(false); },
+      first ? (innerWidth <= 760 ? 9000 : 5000) : (innerWidth <= 760 ? 34000 : 20000) + Math.random() * 12000);
+  })(true);
 
   /* ---------- Flight, celebrations, eye tracking ---------- */
   const bird = wrap.querySelector('.pip-bird'), pupil = wrap.querySelector('.pip-pupil');
@@ -420,7 +456,34 @@
   /* ---------- Placement: two homes (a ledge or branch on the page, a nest on the header) and a real flight between them ---------- */
   const hud = document.querySelector('.hud'), hwrap = hud && hud.querySelector('.wrap');
   const nest = document.createElement('span'); nest.className = 'pip-nest'; nest.setAttribute('aria-hidden', 'true');
-  if (hwrap) hwrap.appendChild(nest);
+  if (hud) hud.appendChild(nest);
+  /* A drawn branch: tapered, with bark, a knot, a twig and swaying leaves. len = px long, thick end on the right. */
+  const leaf = (x, y, r, s = 1) => `<g class="pb-leaf" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0 C4 -7 13 -9 20 -6 C15 1 7 4 0 0 Z" fill="#2FAE5F"/><path d="M1 -0.5 C7 -3 12 -4 17 -5" fill="none" stroke-width="1.2" opacity=".55"/></g>`;
+  function branchSVG(len, twig) {
+    const L = Math.max(40, Math.round(len)), c = 36, b = (x, t) => (c - t).toFixed(1);
+    let bark = '';
+    for (let x = 26; x < L - 14; x += 34 + (x % 7)) bark += `<path d="M${x} ${c - 1} q6 -2 12 0" fill="none" stroke-width="1.3" opacity=".45"/>`;
+    const tw = twig ? Math.min(L - 26, Math.max(L * .72, 120)) : 0;
+    return `<svg class="pb" width="${L}" height="48" viewBox="0 0 ${L} 48" aria-hidden="true"><g stroke="#17140F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">`
+      + (tw ? `<path d="M${tw} ${c - 3} C${tw - 6} ${c - 10} ${tw - 12} ${c - 16} ${tw - 20} ${c - 22}" fill="none" stroke="#17140F" stroke-width="5.5"/><path d="M${tw} ${c - 3} C${tw - 6} ${c - 10} ${tw - 12} ${c - 16} ${tw - 20} ${c - 22}" fill="none" stroke="#8A5A32" stroke-width="2.4"/>` : '')
+      + `<path d="M0 ${b(0, 2.6)} C${L * .3} ${c - 4} ${L * .7} ${c - 6} ${L} ${c - 7} L${L} ${c + 7} C${L * .7} ${c + 6} ${L * .3} ${c + 4} 0 ${c + 2.6} Z" fill="#8A5A32"/>`
+      + `<path d="M4 ${c} C${L * .3} ${c - 1} ${L * .7} ${c - 2} ${L} ${c - 2}" fill="none" stroke="#B98A5A" stroke-width="2" opacity=".8"/>`
+      + bark
+      + (L > 90 ? `<ellipse cx="${Math.round(L * .78)}" cy="${c + 1}" rx="4" ry="2.6" fill="#5E3B1E" stroke-width="1.4"/>` : '')
+      + (tw ? leaf(tw - 20, c - 22, -150) + leaf(tw - 21, c - 23, -70, .85) : leaf(Math.round(L * .6), c - 5, -40, .75))
+      + leaf(3, c + 1, 160, .9)
+      + (L > 120 ? leaf(Math.round(L * .86), c + 5, 70, .8) : '')
+      + `</g></svg>`;
+  }
+  const perch = wrap.querySelector('.pip-perchbar');
+  let perchLen = 0, nestLen = 0;
+  function drawBranches() {
+    const pl = Math.round(perch.getBoundingClientRect().width);
+    if (pl > 10 && Math.abs(pl - perchLen) > 2) { perchLen = pl; perch.innerHTML = branchSVG(pl, true); }
+    const nl = Math.round(nest.getBoundingClientRect().width);
+    if (nl > 10 && Math.abs(nl - nestLen) > 2) { nestLen = nl; nest.innerHTML = branchSVG(nl, false); }
+  }
+  const boing = el => { el.classList.remove('boing'); void el.offsetWidth; el.classList.add('boing'); };
   const isBox = e => {
     if (e.matches('a, button, input, label, span, .btn, .tag, svg, svg *')) return false;
     const cs = getComputedStyle(e), bg = cs.backgroundColor;
@@ -456,7 +519,8 @@
       return { x, y: r.bottom - feet + 10, pw, ph, reach: innerWidth - (x + pw) };
     }
     const n = nest.getBoundingClientRect();
-    return { x: n.left + n.width / 2 - pw * .42, y: n.top - feet + 1, pw, ph };
+    const tip = innerWidth <= 620 ? n.left + 2 : n.left + 16;
+    return { x: tip, y: n.top + 34 - feet, pw, ph };
   }
   let mode = '', placing = 0, flight = null;
   function apply(t, big) {
@@ -465,6 +529,7 @@
     if (hud) hud.classList.toggle('pip-home', !big);
     if (t.reach != null) wrap.style.setProperty('--reach', Math.round(t.reach) + 'px');
     wrap.style.left = Math.round(t.x) + 'px'; wrap.style.top = Math.round(t.y) + 'px';
+    drawBranches();
   }
   function flyTo(from, to, big) {
     bird.getAnimations().forEach(a => a.cancel()); busy = true; bubble.hidden = true;
@@ -484,8 +549,9 @@
     flight.onfinish = flight.oncancel = () => {
       flight = null; busy = false; wrap.classList.remove('flying', 'travel', 'face-r');
       wrap.classList.add('flap'); setTimeout(() => wrap.classList.remove('flap'), 500);
+      place(); boing(big ? perch : nest);
+      if (Math.random() < .6) setTimeout(() => chirp(SQUAWK[Math.floor(Math.random() * SQUAWK.length)], 1800), 250);
       if (bird.animate) bird.animate([{ transform: 'scaleY(.86) translateY(4px)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
-      place();
     };
   }
   function place() {
@@ -505,7 +571,7 @@
   }
   const queue = () => { if (!placing) placing = requestAnimationFrame(place); };
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', () => { spot = findSpot(); queue(); });
+  addEventListener('resize', () => { spot = findSpot(); perchLen = nestLen = 0; queue(); });
   spot = findSpot();
   if (document.fonts) document.fonts.ready.then(() => { spot = findSpot(); queue(); });
   place();
