@@ -23,6 +23,9 @@
     'quest-open': ['Quest accepted', 'Opened a workflow page', 100],
     'contact': ['Player two', 'Clicked a way to get in touch', 100],
     'konami': ['Secret level', 'Typed the classic code', 200],
+    'cheat-open': ['Power-up found', 'Opened a cheat sheet', 100],
+    'cheat-copy': ['Copy that', 'Copied a line from a cheat sheet', 50],
+    'cheat-pdf': ['Saved for later', 'Saved a cheat sheet as PDF', 50],
   };
   const levelOf = xp => { let i = 0; LEVELS.forEach(([t], j) => { if (xp >= t) i = j; }); return i; };
 
@@ -190,4 +193,18 @@
   }
 
   renderHud();
+})();
+
+/* ---------- Cheat sheets: copy + print ---------- */
+(() => {
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy'); if (b) {
+      const box = b.parentElement, el = box.querySelector('pre, p');
+      try { await navigator.clipboard.writeText(el.innerText); } catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }
+      b.textContent = 'COPIED ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1400);
+      window.mjAward && window.mjAward('cheat-copy');
+    }
+    if (e.target.closest('.print')) { window.mjAward && window.mjAward('cheat-pdf'); setTimeout(() => print(), 150); }
+  });
+  if (document.body.dataset.page === 'cheat') setTimeout(() => window.mjAward && window.mjAward('cheat-open'), 900);
 })();
