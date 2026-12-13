@@ -492,7 +492,7 @@
   let spot = null;   // where big Pip lives on this page: {el, kind: 'ledge' | 'branch'}
   function findSpot() {
     const small = innerWidth <= 760;
-    const art = document.querySelector('.hero-art:not(.missing) .scene'); if (art && !small && art.getBoundingClientRect().height > 0) return { el: art, kind: 'ledge' };
+    const art = document.querySelector('.hero-art:not(.missing) .ledge'); if (art && !small && art.getBoundingClientRect().height > 0) return { el: art, kind: 'ledge' };
     if (document.querySelector('.hero')) { const el = small ? document.querySelector('.hero .press') : document.querySelector('.hero h1'); return el ? { el, kind: 'branch' } : null; }
     if (small) return null;
     const start = document.querySelector('.page .answer') || document.querySelector('.page h1');
@@ -594,7 +594,7 @@
   img.addEventListener('load', relayout);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const L = [[90.64,28.59,1.85,1.38],[92.9,28.59,1.65,1.28],[92.7,31.24,0.51,0.53],[96.91,31.67,2.26,1.38],[92.08,33.16,0.41,0.53],[92.8,33.26,0.51,0.43],[92.8,35.18,0.51,0.53],[98.66,36.45,0.62,0.43],[92.9,37.09,0.41,0.53],[98.66,37.09,0.62,0.53],[92.08,38.47,0.41,0.43],[98.87,38.58,0.41,0.32],[93.0,40.38,0.31,0.53],[98.66,42.19,0.62,0.64],[87.65,42.83,0.82,0.74],[89.3,42.83,0.82,0.74],[98.05,44.31,0.51,0.43],[93.31,44.95,0.51,0.53],[87.76,45.06,0.72,0.64],[89.3,45.06,0.72,0.85],[92.08,46.23,0.51,0.53],[89.3,46.97,0.82,1.06],[87.65,47.18,0.82,0.85],[93.31,47.5,0.51,0.53],[95.99,47.5,0.62,0.53],[97.43,47.5,1.13,0.53],[87.65,49.42,0.82,0.53],[89.3,49.42,0.72,0.64],[88.37,50.16,0.21,1.06],[89.3,50.16,0.72,0.53],[93.31,52.07,1.34,1.81],[95.99,52.07,0.72,1.81],[97.33,52.07,0.72,1.81],[95.99,57.49,0.62,1.28],[90.74,57.6,1.13,1.7],[91.56,57.6,0.31,0.43],[96.71,57.6,0.62,1.06],[88.68,58.24,0.51,0.43],[95.06,61.32,0.82,0.53],[96.3,61.32,1.03,0.64],[95.06,62.49,0.72,0.64],[96.3,62.59,1.03,0.53],[96.71,65.78,0.62,0.64],[95.99,66.42,0.72,0.53],[95.37,67.06,0.62,0.64],[92.08,67.27,0.51,0.74],[97.33,67.59,0.62,0.43]];
-  const els = L.map(([x, y, w, h]) => { const i = document.createElement('i'); i.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; box.appendChild(i); return i; });
+  const els = !box ? [] : L.map(([x, y, w, h]) => { const i = document.createElement('i'); i.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; box.appendChild(i); return i; });
   let visible = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(scene);
   setInterval(() => { if (!visible || document.hidden) return; els.forEach(i => { if (Math.random() < .1) i.classList.toggle('off'); }); }, 800);
