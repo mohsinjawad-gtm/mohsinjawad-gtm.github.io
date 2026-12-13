@@ -487,6 +487,23 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 @keyframes pip-flap { to { transform: rotate(-28deg); } }
 @keyframes pip-sway { 50% { transform: rotate(3deg); } }
 
+.pip-wing-open, .pip-wing-back { display: none; }
+.pip.flying .pip-wing-open, .pip.flying .pip-wing-back { display: inline; }
+.pip.flying .pip-wing, .pip.flying .pip-feet { display: none; }
+.pip-wing-open { transform-origin: 66px 70px; }
+.pip-wing-back { transform-origin: 64px 72px; }
+.pip.flying .pip-wing-open { animation: pip-flapbig .14s ease-in-out infinite alternate; }
+.pip.flying .pip-wing-back { animation: pip-flapbig .14s ease-in-out infinite alternate-reverse; }
+.pip.flying .pip-body { animation: none; }
+.pip.flying .pip-head { transform: rotate(8deg); }
+.pip-pupil { transition: transform .12s ease-out; }
+.pip-bird { will-change: transform; }
+@keyframes pip-flapbig { from { transform: rotate(-14deg) scaleY(1); } to { transform: rotate(38deg) scaleY(.7); } }
+.pip-feather { position: fixed; z-index: 46; width: 9px; height: 16px; border: 1.5px solid var(--ink); border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; pointer-events: none; animation: pip-fall 1.2s ease-in forwards; }
+@keyframes pip-fall { to { transform: translate(var(--dx), 70px) rotate(var(--rot)); opacity: 0; } }
+.pip:not(.perch) .pip-bird::after { display: none; }
+.pip-perchbar { position: absolute; left: 10px; bottom: 16px; width: 104px; height: 8px; background: var(--ink); pointer-events: none; }
+.pip.perch .pip-perchbar { display: none; }
 @media (max-width: 760px) {
   .hero { padding-bottom: 120px; }
   .hero::before { -webkit-mask-image: linear-gradient(to bottom, transparent 70%, #000); mask-image: linear-gradient(to bottom, transparent 70%, #000); }
@@ -495,7 +512,7 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
   .pip.perch .pip-bird { width: 110px; height: 130px; margin-bottom: -22px; }
   .pip-bubble { margin-bottom: 64px; font-size: 14px; max-width: calc(100vw - 110px); }
   .pip.perch .pip-bubble { right: 96px; bottom: 92px; width: auto; max-width: calc(100vw - 140px); }
-  .pip:not(.perch) .pip-bird::after { bottom: 9px; height: 6px; }
+  .pip-perchbar { left: 6px; bottom: 9px; width: 72px; height: 6px; }
 }
 @media print { .pip { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .pip-body, .pip-lid, .pip-tail { animation: none !important; } }
