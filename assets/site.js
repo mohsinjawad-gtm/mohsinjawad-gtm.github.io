@@ -213,17 +213,18 @@
 })();
 
 /* ---------- Pip the parrot: a guide with page-specific tips ---------- */
-/* Header: mobile menu and current-page highlight */
+/* Header: FREE? loot box and current-page highlight */
 (() => {
-  const hud = document.querySelector('.hud'), btn = hud && hud.querySelector('.menu-btn');
-  if (!hud) return;
-  const path = location.pathname;
-  hud.querySelectorAll('nav a').forEach(a => { const h = a.getAttribute('href'); if (h !== '/' && path.startsWith(h)) a.setAttribute('aria-current', 'page'); });
-  if (!btn) return;
-  const set = open => { hud.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; };
-  btn.addEventListener('click', () => set(!hud.classList.contains('open')));
-  hud.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => set(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  const hud = document.querySelector('.hud'); if (!hud) return;
+  const btn = hud.querySelector('.free-btn'), box = hud.querySelector('#freebox'), path = location.pathname;
+  const story = hud.querySelector('.story-link');
+  if (story && path.startsWith('/story/')) story.setAttribute('aria-current', 'page');
+  if (btn && /^\/(tools|workflows|cheatsheets)\//.test(path)) btn.classList.add('here');
+  if (!btn || !box) return;
+  const set = open => { box.hidden = !open; btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(box.hidden); if (!box.hidden) window.mjAward && window.mjAward('quest-open'); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target)) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { set(false); btn.focus(); } });
 })();
 (() => {
   const OFF = 'mj-pip-off', SEEN = 'mj-pip-seen';
@@ -256,12 +257,11 @@
   };
   const key = path.includes('stack-builder') ? 'stack' : path.includes('cold-email-planner') ? 'planner' : (TIPS[page] ? page : 'hub');
   const tips = TIPS[key];
-  const hero = null;  // Pip is always pinned to the corner now
 
   const wrap = document.createElement('div');
-  wrap.className = 'pip' + (hero ? ' perch' : '');
+  wrap.className = 'pip mini';
   wrap.innerHTML = `
-<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><div class="pip-actions"><button class="pip-mail" type="button">✉ EMAIL MOHSIN</button><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-hide" type="button">Hide Pip</button></div><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
+<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><div class="pip-stats"><span class="ps-l"></span><span class="ps-bar"><i></i></span><span class="ps-x"></span></div><div class="pip-actions"><button class="pip-mail" type="button">✉ EMAIL MOHSIN</button><button class="pip-next" type="button">NEXT TIP</button><button class="pip-next pip-flybtn" type="button">FLY!</button><button class="pip-achv" type="button">ACHIEVEMENTS</button><button class="pip-hide" type="button">Hide Pip</button></div><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
 <span class="pip-perchbar" aria-hidden="true"></span>
 <button class="pip-bird" type="button" aria-label="Pip the parrot. Click for a tip.">
 <svg viewBox="0 0 120 140" aria-hidden="true">
@@ -301,14 +301,22 @@
     </g>
   </g>
 </svg></button>`;
-  (hero || document.body).appendChild(wrap);
+  document.body.appendChild(wrap);
 
   const bubble = wrap.querySelector('.pip-bubble'), text = wrap.querySelector('.pip-text');
   let i = 0, hideTimer, talkTimer, chatted = false;
   function say(n, user) {
     i = (n + tips.length) % tips.length;
     text.innerHTML = tips[i];
+    const q = sel => document.querySelector(sel);
+    wrap.querySelector('.ps-l').textContent = `${(q('.xp-lvl')?.textContent || 'LVL 1').trim()} · ★ ${q('.trophy .count')?.textContent || '0/16'}`;
+    wrap.querySelector('.ps-x').textContent = q('.xp-num')?.textContent || '';
+    wrap.querySelector('.ps-bar i').style.width = q('.xp-fill')?.style.width || '0';
     bubble.hidden = false;
+    bubble.style.translate = '0 0';
+    const br = bubble.getBoundingClientRect();
+    const shift = br.left < 8 ? 8 - br.left : br.right > innerWidth - 8 ? innerWidth - 8 - br.right : 0;
+    if (shift) bubble.style.translate = `${shift}px 0`;
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
     wrap.classList.add('talk', 'flap'); clearTimeout(talkTimer);
     talkTimer = setTimeout(() => wrap.classList.remove('talk', 'flap'), 1300);
@@ -318,13 +326,13 @@
   }
   wrap.querySelector('.pip-bird').addEventListener('click', () => bubble.hidden ? say(i, true) : say(i + 1, true));
   wrap.querySelector('.pip-next').addEventListener('click', () => say(i + 1, true));
+  wrap.querySelector('.pip-achv').addEventListener('click', e => { e.stopPropagation(); document.querySelector('.trophy')?.click(); });
   wrap.querySelector('.pip-hide').addEventListener('click', () => { try { localStorage.setItem(OFF, '1'); } catch {} wrap.remove(); });
   wrap.querySelector('.pip-x').addEventListener('click', () => { bubble.hidden = true; clearTimeout(hideTimer); });
 
   /* ---------- Flight, celebrations, eye tracking ---------- */
   const bird = wrap.querySelector('.pip-bird'), pupil = wrap.querySelector('.pip-pupil');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const perched = !!hero;
   let busy = false;
   function puff() {
     const r = bird.getBoundingClientRect(), cols = ['#22A35A', '#E5392B', '#2F6FE4', '#FFD21F'];
@@ -338,8 +346,8 @@
   function fly() {
     if (busy || still || !bird.animate) return; busy = true;
     bubble.hidden = true; wrap.classList.add('flying');
-    const dir = perched ? -1 : 1;
-    const dx = Math.min(innerWidth * .55, 720) * dir, dy = -Math.min(innerHeight * .42, perched ? 300 : 380);
+    const r0 = bird.getBoundingClientRect(), dir = r0.left > innerWidth / 2 ? -1 : 1, down = wrap.classList.contains('mini') ? 1 : -1;
+    const dx = Math.min(innerWidth * .55, 720) * dir, dy = Math.min(innerHeight * .42, 360) * down;
     const out = dir > 0 ? -1 : 1;   // Pip faces left; flip to face the way he flies
     const t = (x, y, sx, r) => `translate(${x}px, ${y}px) scaleX(${sx}) rotate(${r}deg)`;
     const a = bird.animate([
@@ -408,6 +416,43 @@
       pupil.style.transform = `translate(${(Math.cos(ang) * 2.4).toFixed(2)}px, ${(Math.sin(ang) * 2.4).toFixed(2)}px)`;
     });
   }, { passive: true });
+
+  /* ---------- Placement: big on the banner or title, small on the header ---------- */
+  const hud = document.querySelector('.hud');
+  const anchorFor = small => small ? document.querySelector('.hero .press') : (document.querySelector('.hero h1') || document.querySelector('.page .answer') || document.querySelector('.page h1'));
+  let mode = '', morphT, placing = 0;
+  function place() {
+    placing = 0;
+    const small = innerWidth <= 760, hb = hud ? hud.getBoundingClientRect().bottom : 0;
+    const anchorEl = anchorFor(small), ar = anchorEl && anchorEl.getBoundingClientRect();
+    const big = !!ar && ar.bottom > hb + (small ? 40 : 130);
+    const m = big ? 'big' : 'mini';
+    if (m !== mode) {
+      if (mode) { wrap.classList.add('morph'); clearTimeout(morphT); morphT = setTimeout(() => wrap.classList.remove('morph'), 650); }
+      wrap.classList.toggle('big', big); wrap.classList.toggle('mini', !big); mode = m;
+      if (!bubble.hidden) bubble.hidden = true;
+    }
+    const pw = big ? (small ? 96 : 150) : (small ? 42 : 52), ph = pw * 140 / 120, feet = ph * 116 / 140;
+    let x, y;
+    if (big) {
+      wrap.classList.add('on-title');
+      const cw = Math.min(innerWidth, 1160), right = (innerWidth + cw) / 2 - (small ? 12 : 24);
+      x = right - pw - (small ? 0 : 24);
+      y = Math.min(ar.bottom - feet + 10, innerHeight - ph - 8);
+    } else {
+      const nav = document.querySelector('.mainnav'), brand = document.querySelector('.brand');
+      const nl = nav ? nav.getBoundingClientRect().left : innerWidth / 2, brr = brand ? brand.getBoundingClientRect().right : 0;
+      x = nl - pw - (small ? 6 : 18);
+      if (x < brr + 4) x = innerWidth - pw - 4;
+      y = hb - feet - 1;
+    }
+    wrap.style.left = Math.round(x) + 'px'; wrap.style.top = Math.round(y) + 'px';
+    wrap.classList.add('ready');
+  }
+  const queue = () => { if (!placing) placing = requestAnimationFrame(place); };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+  if (document.fonts) document.fonts.ready.then(queue);
+  place();
 
   let seen = {}; try { seen = JSON.parse(sessionStorage.getItem(SEEN)) || {}; } catch {}
   if (!seen[key] && innerWidth > 760) {
