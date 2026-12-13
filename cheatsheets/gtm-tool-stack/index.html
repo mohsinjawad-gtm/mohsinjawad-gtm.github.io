@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM tool stack map: which tool to use for each outbound job (with free plans) · Mohsin Jawad</title>
+<meta name="description" content="An outbound system has six jobs: find accounts, enrich them, research them, write the message, send it and track what happens. Start every job on a free plan, connect them with n8n or Make, and only pay for a tool when that job becomes the bottleneck.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/cheatsheets/gtm-tool-stack/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="GTM tool stack map: which tool to use for each outbound job (with free plans) · Mohsin Jawad">
+<meta property="og:description" content="An outbound system has six jobs: find accounts, enrich them, research them, write the message, send it and track what happens. Start every job on a free plan, connect them with n8n or Make, and only pay for a tool when that job becomes the bottleneck.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/cheatsheets/gtm-tool-stack/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mohsinjawad-gtm.github.io/#me","name":"Mohsin Jawad","url":"https://mohsinjawad-gtm.github.io/"},{"@type":"Article","headline":"GTM tool stack map: which tool to use for each outbound job (with free plans)","description":"An outbound system has six jobs: find accounts, enrich them, research them, write the message, send it and track what happens. Start every job on a free plan, connect them with n8n or Make, and only pay for a tool when that job becomes the bottleneck.","url":"https://mohsinjawad-gtm.github.io/cheatsheets/gtm-tool-stack/","author":{"@id":"https://mohsinjawad-gtm.github.io/#me"},"datePublished":"2026-12-13","dateModified":"2026-12-13","isAccessibleForFree":true,"image":"https://mohsinjawad-gtm.github.io/og.png"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What tools do I need for outbound sales?","acceptedAnswer":{"@type":"Answer","text":"Something to find accounts (Apify), enrich them (Clay), research and write (Claude), send (a sequencer), and track (a CRM or sheet), all connected with n8n or Make."}},{"@type":"Question","name":"Should I use n8n or Make?","acceptedAnswer":{"@type":"Answer","text":"n8n if you're happy to self-host or want code steps and lower cost at volume. Make if you want a hosted, visual tool and a free plan to start."}},{"@type":"Question","name":"Do I need Clay?","acceptedAnswer":{"@type":"Answer","text":"Not on day one. Apify plus Claude covers a lot. Add Clay when you need many enrichment sources in one place or waterfall enrichment."}},{"@type":"Question","name":"What does a starter outbound stack cost?","acceptedAnswer":{"@type":"Answer","text":"Close to zero: self-hosted n8n, Apify's free plan, Claude API usage and Google Sheets. Free plans change, so check each tool's pricing page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mohsinjawad-gtm.github.io/"},{"@type":"ListItem","position":2,"name":"Cheat sheets","item":"https://mohsinjawad-gtm.github.io/cheatsheets/"},{"@type":"ListItem","position":3,"name":"GTM tool stack map","item":"https://mohsinjawad-gtm.github.io/cheatsheets/gtm-tool-stack/"}]}]}</script>
+</head>
+<body data-page="cheat">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main">
+      <a href="/#quests">Free workflows</a>
+      <a href="/#story">Story</a>
+      <a href="/#work">Work with me</a>
+      <a href="mailto:mohsin.salespro@gmail.com">Email</a>
+    </nav>
+    <div class="xp" aria-label="Your progress on this site">
+      <span class="xp-lvl">LVL 1 VISITOR</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/13</span><span class="sr" style="position:absolute;left:-999px">achievements</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/cheatsheets/">Cheat sheets</a> / GTM tool stack map</nav>
+    <span class="tag">POWER-UP · FREE · UPDATED 2026-12-13</span>
+    <h1 style="margin-top:18px">GTM tool stack map: which tool to use for each outbound job (with free plans)</h1>
+    <p class="answer">An outbound system has six jobs: find accounts, enrich them, research them, write the message, send it and track what happens. Start every job on a free plan, connect them with n8n or Make, and only pay for a tool when that job becomes the bottleneck.</p>
+    <div class="formula"><span class="tag">FORMULA</span> Find → Enrich → Research → Write → Send → Track, connected by n8n or Make</div>
+    <div class="actions" style="margin-top:28px">
+      <button class="btn btn-main print" type="button">Save as PDF</button>
+      <a class="btn btn-ghost" href="mailto:mohsin.salespro@gmail.com?subject=GTM tool stack map">Want this built for you?</a>
+    </div>
+    <div class="prose cheat" style="max-width:860px;margin-top:56px"><h2>The map</h2><div class="tablewrap"><table><thead><tr><th>Job</th><th>Tools</th><th>Free plan / cost</th></tr></thead><tbody><tr><td><b>Connect everything</b><br><span class='muted'>Runs the steps in order, on a schedule</span></td><td>n8n, Make</td><td>n8n Community Edition is free if you self-host (n8n Cloud is paid). Make has a free plan with 1,000 credits a month and 2 active scenarios.</td></tr><tr><td><b>Find accounts</b><br><span class='muted'>Scrapes lists: Google Maps, job boards, directories</span></td><td>Apify</td><td>Free plan with $5 of usage a month, no credit card.</td></tr><tr><td><b>Enrich</b><br><span class='muted'>Adds emails, company data, tech stack</span></td><td>Clay</td><td>Free plan with 100 data credits and 500 actions a month.</td></tr><tr><td><b>Research and write</b><br><span class='muted'>Reads their site, scores fit, drafts the first line</span></td><td>Claude API</td><td>Pay per use. Cheaper models for sorting, stronger ones for writing.</td></tr><tr><td><b>Find people</b><br><span class='muted'>Who to contact at each account</span></td><td>LinkedIn Sales Navigator, Apollo</td><td>Check current pricing. Sales Navigator is best for accuracy.</td></tr><tr><td><b>Send</b><br><span class='muted'>Sequences, inbox rotation, follow-ups</span></td><td>Instantly, Smartlead, lemlist</td><td>Check current pricing. Use separate sending domains.</td></tr><tr><td><b>Track</b><br><span class='muted'>Where every deal and reply lives</span></td><td>HubSpot, Pipedrive, Google Sheets</td><td>A Google Sheet is fine to start. Move to a CRM when the sheet gets messy.</td></tr></tbody></table></div><p class="muted small">Free plan details checked December 2026. They change often, so check each tool&#x27;s pricing page before you buy.</p><h2>Three starter stacks</h2><div class="stacks"><div class="card stackcard"><span class="tag">STACK 1</span><h3>Solo, almost free</h3><ul><li>n8n (self-hosted) or Make free</li><li>Apify free plan</li><li>Claude API</li><li>Google Sheets</li><li>Gmail, sending by hand</li></ul></div><div class="card stackcard"><span class="tag">STACK 2</span><h3>Small team</h3><ul><li>n8n or Make paid</li><li>Apify + Clay</li><li>Claude API</li><li>A sequencer (Instantly or Smartlead)</li><li>HubSpot or Pipedrive</li></ul></div><div class="card stackcard"><span class="tag">STACK 3</span><h3>Scaling</h3><ul><li>Everything above</li><li>LinkedIn Sales Navigator</li><li>A second data provider for waterfall enrichment</li><li>Reply triage and meeting-prep automations</li></ul></div></div><h2>Rules</h2><ul class="rules"><li>Build the workflow on paper before you buy anything.</li><li>One source of truth. Every tool writes back to the same sheet or CRM.</li><li>Never send from your main domain. Warm up separate sending domains and set up SPF, DKIM and DMARC.</li><li>A person approves every send, at least until the system has proven itself.</li><li>Check your monthly usage in week one. Credits run out faster than you think.</li></ul><h2>Questions</h2><div class="faq"><details><summary>What tools do I need for outbound sales?</summary><p>Something to find accounts (Apify), enrich them (Clay), research and write (Claude), send (a sequencer), and track (a CRM or sheet), all connected with n8n or Make.</p></details><details><summary>Should I use n8n or Make?</summary><p>n8n if you&#x27;re happy to self-host or want code steps and lower cost at volume. Make if you want a hosted, visual tool and a free plan to start.</p></details><details><summary>Do I need Clay?</summary><p>Not on day one. Apify plus Claude covers a lot. Add Clay when you need many enrichment sources in one place or waterfall enrichment.</p></details><details><summary>What does a starter outbound stack cost?</summary><p>Close to zero: self-hosted n8n, Apify&#x27;s free plan, Claude API usage and Google Sheets. Free plans change, so check each tool&#x27;s pricing page.</p></details></div></div>
+    <section class="block noprint" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More power-ups</h2>
+      <div class="related"><a class="card" href="/cheatsheets/cold-email-first-lines/"><span class="emo" aria-hidden="true">✉️</span><h3 style="margin:14px 0 6px">Cold email first lines</h3><p class="muted" style="font-size:15px;margin:0">Copy-paste opening lines for cold email, sorted by buying signal.</p></a><a class="card" href="/cheatsheets/upwork-proposals/"><span class="emo" aria-hidden="true">🟢</span><h3 style="margin:14px 0 6px">Upwork proposals</h3><p class="muted" style="font-size:15px;margin:0">Proposal openers, a full template, profile headline formulas and what to avoid.</p></a></div>
+    </section>
+    <p class="printonly">From https://mohsinjawad-gtm.github.io/cheatsheets/gtm-tool-stack/ · Mohsin Jawad, GTM automation engineer · mohsin.salespro@gmail.com</p>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
