@@ -335,9 +335,18 @@
     } else if (spfs.length > 1) {
       out.push(row('fail', 'SPF: more than one record', '<p>Only one SPF record is allowed. With two, both fail. Merge them into one record and delete the others.</p>', spfs.join('\n')));
     } else {
-      const spf = spfs[0], all = (spf.match(/[-~?+]?all\b/i) || [''])[0].toLowerCase();
-      const lookups = (spf.match(/\b(include:|a(?=[\s:\/]|$)|mx(?=[\s:\/]|$)|ptr|exists:|redirect=)/gi) || []).length;
-      const missingInc = prov && !spf.includes(pInc.split(':')[1]);
+      const spf = spfs[0];
+      // Follow redirect= once and read one level of include: so delegated setups aren't flagged by mistake
+      const getSpf = n => dns(n, 'TXT').then(r => r.answers.map(txt).find(t => /^v=spf1(\s|$)/i.test(t)) || '').catch(() => '');
+      const redir = (spf.match(/\bredirect=(\S+)/i) || [])[1];
+      const redirSpf = redir ? await getSpf(redir) : '';
+      const top = spf + ' ' + redirSpf;
+      const incs = [...top.matchAll(/\binclude:(\S+)/gi)].map(m => m[1]).slice(0, 10);
+      const nested = (await Promise.all(incs.map(getSpf))).join(' ');
+      const all = ((redir && !/[-~?+]?all\b/i.test(spf) ? redirSpf : spf).match(/[-~?+]?all\b/i) || [''])[0].toLowerCase();
+      const lookups = (top.match(/\b(include:|a(?=[\s:\/]|$)|mx(?=[\s:\/]|$)|ptr|exists:|redirect=)/gi) || []).length;
+      const PMATCH = { google: /_spf\.google\.com|_netblocks\d*\.google\.com/i, microsoft: /spf\.protection\.outlook\.com/i, zoho: /zoho/i };
+      const missingInc = prov && !PMATCH[pKey].test(top + ' ' + incs.join(' ') + ' ' + nested);
       const problems = [];
       if (all === '+all') problems.push(['fail', '<b>+all</b> lets anyone on the internet send as you. Change it to <b>~all</b>.']);
       if (!all) problems.push(['warn2', 'There\'s no <b>~all</b> or <b>-all</b> at the end, so the record doesn\'t say what to do with other senders.']);
@@ -350,9 +359,10 @@
         const worst = problems.some(p => p[0] === 'fail') ? 'fail' : 'warn2';
         if (worst === 'warn2') score += 15;
         let fixed = spf.replace(/\s[-~?+]?all\b/i, '').trim();
-        if (missingInc) fixed += ' ' + pInc;
-        fixed += ' ~all';
-        out.push(row(worst, 'SPF: needs a fix', problems.map(p => `<p>${p[1]}</p>`).join('') + fixBox('Suggested record (replace the old one, keep only one)', fixed), spf));
+        if (missingInc) fixed = redir ? fixed.replace(/\s*redirect=\S+/i, '') + ` include:${redir} ${pInc}` : fixed + ' ' + pInc;
+        if (!redir || missingInc || all === '+all' || all === '?all') fixed += ' ~all';
+        const changed = fixed.replace(/\s+/g, ' ').trim() !== spf.replace(/\s+/g, ' ').trim();
+        out.push(row(worst, worst === 'fail' ? 'SPF: needs a fix' : 'SPF: worth a look', problems.map(p => `<p>${p[1]}</p>`).join('') + (changed ? fixBox('Suggested record (replace the old one, keep only one)', fixed) : ''), spf + (redirSpf ? `\n→ ${redir}: ${redirSpf}` : '')));
       }
     }
 
