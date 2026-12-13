@@ -578,24 +578,40 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 @media print { .pip { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .pip.morph { transition: none; } }
 
-/* ---------- Header v4: items in the middle, Pip's nest at the right end ---------- */
+/* ---------- Header v4: items in the middle, Pip's branch grows in from the right edge ---------- */
 .hud .wrap { position: relative; }
 .hud .brand { flex: 1 1 0; }
 .hud .mainnav { margin-left: 0; }
 .hud .wrap::after { content: ""; flex: 1 1 0; }
-.pip-nest { position: absolute; right: 24px; bottom: 15px; width: 70px; height: 7px; background: #7A5230; border: 2px solid var(--ink); border-radius: 4px; pointer-events: none; }
-.pip-nest::before, .pip-nest::after { content: ""; position: absolute; width: 13px; height: 9px; background: #22A35A; border: 2px solid var(--ink); border-radius: 0 10px 0 10px; }
-.pip-nest::before { right: 4px; top: -12px; }
-.pip-nest::after { right: -12px; top: -4px; transform: rotate(40deg); }
+.pip-nest { position: absolute; right: 0; bottom: -8px; height: 48px; width: calc((100vw - min(100vw, 1160px)) / 2 + 96px); pointer-events: none; z-index: 1; }
 @media (max-width: 620px) {
   .hud .wrap::after { display: none; }
-  .pip-nest { right: -2px; bottom: -44px; width: 48px; border-right: 0; border-radius: 4px 0 0 4px; }
-  .pip-nest::after { display: none; }
+  .pip-nest { width: 66px; bottom: -50px; }
   .hud:not(.pip-home) .pip-nest { display: none; }
 }
 
 /* ---------- Pip v4: a ledge or a branch on the page, flight between homes ---------- */
-.pip .pip-perchbar { left: 14%; right: calc(0px - var(--reach, 0px)); width: auto; height: 9px; bottom: calc(17.1% - 8px); background: #7A5230; border: 2px solid var(--ink); border-right: 0; border-radius: 5px 0 0 5px; }
-.pip .pip-perchbar::after { content: ""; position: absolute; right: 30%; top: -14px; width: 16px; height: 11px; background: #22A35A; border: 2px solid var(--ink); border-radius: 0 12px 0 12px; }
-.pip.travel .pip-bubble { display: none; }
+.pip .pip-perchbar { left: 12%; right: calc(0px - var(--reach, 0px)); width: auto; height: 48px; bottom: calc(17.1% - 15px); background: none; border: 0; }
+.pb { display: block; overflow: visible; transform-origin: 100% 75%; }
+.pb-leaf path:first-child { transform-box: fill-box; }
+.pb-leaf { animation: pb-sway 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+.pb-leaf:nth-of-type(2n) { animation-duration: 4.1s; animation-delay: -1.3s; }
+@keyframes pb-sway { from { rotate: -6deg; } to { rotate: 7deg; } }
+.boing .pb { animation: pb-boing .7s cubic-bezier(.3,1.6,.4,1); }
+@keyframes pb-boing { 0% { transform: none; } 25% { transform: translateY(4px) rotate(-1.2deg); } 55% { transform: translateY(-2px) rotate(.5deg); } 100% { transform: none; } }
+.pip.travel .pip-bubble, .pip.travel .pip-chirp { display: none; }
 .pip.face-r .pip-bird { transform: scaleX(-1); }
+
+/* Chirp: a small speech balloon with a squawk or one line of sales advice */
+.pip-chirp { position: absolute; z-index: 2; pointer-events: auto; cursor: pointer; width: max-content; max-width: 230px; text-align: left; background: #FFFDF5; color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 7px 11px; font: 700 14px/1.3 var(--sans); animation: pip-pop .26s cubic-bezier(.2,.9,.3,1.4) both; }
+.pip-chirp[hidden] { display: none; }
+.pip-chirp::after { content: ""; position: absolute; width: 10px; height: 10px; background: #FFFDF5; border: 2px solid var(--ink); border-top: 0; border-left: 0; }
+.pip.big .pip-chirp { right: 62%; bottom: 84%; transform-origin: 100% 100%; }
+.pip.big .pip-chirp::after { right: 14px; bottom: -7px; transform: rotate(45deg); }
+.pip.mini .pip-chirp { right: 30%; top: calc(100% + 10px); transform-origin: 100% 0; }
+.pip.mini .pip-chirp::after { right: 10px; top: -7px; transform: rotate(-135deg); }
+.pip-chirp:hover { background: var(--yellow); }
+.pip-chirp:hover::after { background: var(--yellow); }
+@media (max-width: 760px) { .pip-chirp { font-size: 13px; max-width: 190px; } }
+@media (prefers-reduced-motion: reduce) { .pb-leaf, .boing .pb { animation: none; } }
+@media print { .pip-nest { display: none; } }
