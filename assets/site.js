@@ -27,6 +27,8 @@
     'cheat-copy': ['Copy that', 'Copied a line from a cheat sheet', 50],
     'cheat-pdf': ['Saved for later', 'Saved a cheat sheet as PDF', 50],
     'tool-use': ['Mission control', 'Used the cold email launch planner', 100],
+    'pip-chat': ['Polly want a lead?', 'Got a tip from Pip the parrot', 50],
+    'stack-built': ['Stack unlocked', 'Built a stack in the stack builder', 150],
   };
   const levelOf = xp => { let i = 0; LEVELS.forEach(([t], j) => { if (xp >= t) i = j; }); return i; };
 
@@ -127,20 +129,20 @@
         const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
         if (d < LINK) {
           const mx = (a.x + b.x) / 2 - mouse.x, my = (a.y + b.y) / 2 - mouse.y, near = Math.max(0, 1 - Math.hypot(mx, my) / 220);
-          ctx.strokeStyle = `rgba(91,124,255,${(1 - d / LINK) * (.28 + near * .6)})`; ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(23,20,15,${(1 - d / LINK) * (.22 + near * .5)})`; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           if (!reduce && Math.random() < .0009 && packets.length < 14) packets.push({ a, b, t: 0 });
         }
       }
       for (const n of nodes) {
         const near = Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / 200);
-        ctx.fillStyle = n.gold ? `rgba(255,201,74,${.6 + near * .4})` : `rgba(190,202,255,${.5 + near * .5})`;
+        ctx.fillStyle = n.gold ? `rgba(229,57,43,${.75 + near * .25})` : `rgba(23,20,15,${.45 + near * .5})`;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r + near * 2, 0, 7); ctx.fill();
       }
       packets = packets.filter(p => {
         p.t += .018; if (p.t >= 1) return false;
         const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-        ctx.fillStyle = '#FFC94A'; ctx.shadowColor = '#FFC94A'; ctx.shadowBlur = 10;
+        ctx.fillStyle = '#E5392B'; ctx.shadowColor = '#E5392B'; ctx.shadowBlur = 0;
         ctx.fillRect(x - 2, y - 2, 4, 4); ctx.shadowBlur = 0; return true;
       });
       if (running && !reduce) raf = requestAnimationFrame(frame);
@@ -208,4 +210,97 @@
     if (e.target.closest('.print')) { window.mjAward && window.mjAward('cheat-pdf'); setTimeout(() => print(), 150); }
   });
   if (document.body.dataset.page === 'cheat') setTimeout(() => window.mjAward && window.mjAward('cheat-open'), 900);
+})();
+
+/* ---------- Pip the parrot: a guide with page-specific tips ---------- */
+(() => {
+  const OFF = 'mj-pip-off', SEEN = 'mj-pip-seen';
+  let off = false; try { off = !!localStorage.getItem(OFF); } catch {}
+  document.querySelector('.ach-panel .reset')?.addEventListener('click', () => { try { localStorage.removeItem(OFF); } catch {} });
+  if (off) return;
+  const page = document.body.dataset.page || '', path = location.pathname;
+  const TIPS = {
+    home: ['Squawk! I\'m <b>Pip</b>. Click me any time for a tip while you look around.',
+      'Hit <b>Press start</b> on the demo to watch one lead go through a whole workflow.',
+      'Everything here is free. No email gate. I checked.',
+      'New: build your outbound stack in 4 questions with the <a href="/tools/stack-builder/">stack builder</a>.',
+      'Planning cold email? The <a href="/tools/cold-email-planner/">launch planner</a> tells you how many inboxes you need.'],
+    quest: ['First run? Set it to 5 rows, check the sheet, then go bigger.',
+      'Every workflow here drafts. A human sends. That\'s the rule.',
+      'Stuck on setup? The steps on the left are in order. Do them top to bottom.'],
+    cheat: ['Copy a line, then swap the <span class="ph">{yellow bits}</span> for real details.',
+      '<b>Save as PDF</b> keeps this on your desk for later.',
+      'One specific line beats three clever ones. Squawk.'],
+    hub: ['Pick the one that solves this week\'s problem. Skip the rest for now.',
+      'Each page has a copy button or a download. Take what you need.'],
+    planner: ['Send cold email from a separate domain. Keep your main one safe.',
+      'Fewer emails per inbox beats a lot from one inbox.',
+      'Changed a DNS record? It can take an hour to show here. Grab a coffee.'],
+    stack: ['Answer honestly. A small stack you use beats a big one you don\'t.',
+      'Free plans are great for testing. Pay when it\'s working.',
+      'Tool names are links to their own sites. Prices change, so check there.'],
+  };
+  const key = path.includes('stack-builder') ? 'stack' : path.includes('cold-email-planner') ? 'planner' : (TIPS[page] ? page : 'hub');
+  const tips = TIPS[key];
+  const hero = page === 'home' && document.querySelector('.hero');
+
+  const wrap = document.createElement('div');
+  wrap.className = 'pip' + (hero ? ' perch' : '');
+  wrap.innerHTML = `
+<div class="pip-bubble" role="status" hidden><b class="who">PIP SAYS</b><span class="pip-text"></span><br><button class="pip-next" type="button">NEXT TIP</button><button class="pip-hide" type="button">Hide Pip</button><button class="pip-x" type="button" aria-label="Close tip">×</button></div>
+<button class="pip-bird" type="button" aria-label="Pip the parrot. Click for a tip.">
+<svg viewBox="0 0 120 140" aria-hidden="true">
+  <defs><pattern id="pipdots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#17140F" opacity=".35"/></pattern></defs>
+  <g class="pip-body" stroke="#17140F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <g class="pip-tail">
+      <path d="M76 98 C84 118 86 136 81 158 L90 158 C95 134 93 116 87 96 Z" fill="#2F6FE4"/>
+      <path d="M85 95 C96 113 101 131 100 152 L108 150 C108 128 101 109 93 92 Z" fill="#E5392B"/>
+      <path d="M78 104 C82 120 83 136 81 150 L84 150 C87 134 85 118 82 104 Z" fill="url(#pipdots)" stroke="none"/>
+    </g>
+    <path d="M40 70 C34 92 46 112 66 114 C86 114 96 98 92 80 C88 62 70 54 56 56 C48 58 42 63 40 70 Z" fill="#22A35A"/>
+    <path d="M45 78 C44 96 53 107 63 109 C57 100 54 90 55 77 Z" fill="#8BD86E" stroke="none"/>
+    <path d="M52 110 C52 116 56 119 61 118 M64 111 C64 117 68 120 73 119" fill="none" stroke="#5E574A" stroke-width="4.2"/>
+    <g class="pip-wing">
+      <path d="M64 64 C86 64 98 84 93 108 C83 103 72 93 64 79 Z" fill="#16804A"/>
+      <path d="M64 64 C86 64 98 84 93 108 C83 103 72 93 64 79 Z" fill="url(#pipdots)" stroke="none"/>
+      <path d="M72 80 C78 86 84 94 88 102 M70 72 C78 76 86 84 91 94" fill="none" stroke-width="1.8"/>
+    </g>
+    <g class="pip-head">
+      <path d="M48 26 C51 15 59 11 65 15 C59 17 55 21 55 27 Z" fill="#E5392B"/>
+      <circle cx="43" cy="42" r="20" fill="#E5392B"/>
+      <path d="M30 52 C36 60 50 62 58 56" fill="none" stroke="#17140F" stroke-width="1.6" opacity=".5"/>
+      <ellipse cx="38" cy="38" rx="7" ry="7.5" fill="#FFF4D6"/>
+      <circle cx="36.4" cy="38.4" r="3.1" fill="#17140F" stroke="none"/>
+      <circle cx="35.3" cy="37.2" r="1" fill="#fff" stroke="none"/>
+      <ellipse class="pip-lid" cx="38" cy="38" rx="7" ry="7.5" fill="#E5392B"/>
+      <g class="pip-jaw"><path d="M23 47 C16 48 14 53 18 56 C23 55 27 52 27 48 Z" fill="#D8CBA8"/></g>
+      <path d="M25 35 C14 35 7 44 10 55 C12 50 16 47 23 47 C25 44 27 40 25 35 Z" fill="#FFF4D6"/>
+    </g>
+  </g>
+</svg></button>`;
+  (hero || document.body).appendChild(wrap);
+
+  const bubble = wrap.querySelector('.pip-bubble'), text = wrap.querySelector('.pip-text');
+  let i = 0, hideTimer, talkTimer, chatted = false;
+  function say(n, user) {
+    i = (n + tips.length) % tips.length;
+    text.innerHTML = tips[i];
+    bubble.hidden = false;
+    bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
+    wrap.classList.add('talk', 'flap'); clearTimeout(talkTimer);
+    talkTimer = setTimeout(() => wrap.classList.remove('talk', 'flap'), 1300);
+    clearTimeout(hideTimer);
+    if (!user) hideTimer = setTimeout(() => { if (!bubble.matches(':hover')) bubble.hidden = true; }, 9000);
+    if (user && !chatted) { chatted = true; window.mjAward && window.mjAward('pip-chat'); }
+  }
+  wrap.querySelector('.pip-bird').addEventListener('click', () => bubble.hidden ? say(i, true) : say(i + 1, true));
+  wrap.querySelector('.pip-next').addEventListener('click', () => say(i + 1, true));
+  wrap.querySelector('.pip-hide').addEventListener('click', () => { try { localStorage.setItem(OFF, '1'); } catch {} wrap.remove(); });
+  wrap.querySelector('.pip-x').addEventListener('click', () => { bubble.hidden = true; clearTimeout(hideTimer); });
+
+  let seen = {}; try { seen = JSON.parse(sessionStorage.getItem(SEEN)) || {}; } catch {}
+  if (!seen[key] && innerWidth > 760) {
+    seen[key] = 1; try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch {}
+    setTimeout(() => say(0, false), 1400);
+  }
 })();
