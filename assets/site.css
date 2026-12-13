@@ -638,3 +638,14 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
   .hero-art { margin: 8px 0 0; max-width: 460px; }
 }
 @media (prefers-reduced-motion: reduce) { .scene .glow, .hero-art .hi { animation: none; } }
+
+/* Hero cutout: Mohsin sits on the hero's bottom rule, no frame */
+.scene { aspect-ratio: 771 / 720; border: 0; box-shadow: none; background: none; overflow: visible; }
+.scene img { image-rendering: auto; }
+.hero-art { align-self: end; margin: 40px 0 -88px; }
+.hero-art .ledge { position: absolute; left: 5.2%; top: 51.7%; width: 24.6%; height: 2px; }
+.hero-art .hi { left: auto; right: -10px; bottom: 38%; }
+@media (max-width: 760px) { .hero-art { width: 100%; margin: 8px auto -120px; max-width: 440px; } }
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 500px); gap: 40px; }
+@media (max-width: 1060px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 28px; } }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
