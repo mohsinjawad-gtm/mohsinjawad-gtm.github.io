@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to turn every sales call transcript into a follow-up email and CRM note with n8n · free n8n workflow</title>
+<meta name="description" content="Send a call transcript from Fathom, Fireflies, tl;dv or Zoom to an n8n webhook. Claude writes a summary, the prospect&#x27;s pains in their own words, next steps with owners, a CRM note and a follow-up email. The email is saved as a Gmail draft, never sent.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/post-call-follow-up/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to turn every sales call transcript into a follow-up email and CRM note with n8n · free n8n workflow">
+<meta property="og:description" content="Send a call transcript from Fathom, Fireflies, tl;dv or Zoom to an n8n webhook. Claude writes a summary, the prospect&#x27;s pains in their own words, next steps with owners, a CRM note and a follow-up email. The email is saved as a Gmail draft, never sent.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/post-call-follow-up/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://mohsinjawad-gtm.github.io/#me", "name": "Mohsin Jawad", "url": "https://mohsinjawad-gtm.github.io/"}, {"@type": "HowTo", "name": "How to turn every sales call transcript into a follow-up email and CRM note with n8n", "description": "Send a call transcript from Fathom, Fireflies, tl;dv or Zoom to an n8n webhook. Claude writes a summary, the prospect's pains in their own words, next steps with owners, a CRM note and a follow-up email. The email is saved as a Gmail draft, never sent.", "totalTime": "PT15M", "tool": [{"@type": "HowToTool", "name": "n8n"}, {"@type": "HowToTool", "name": "Anthropic API"}, {"@type": "HowToTool", "name": "Gmail"}, {"@type": "HowToTool", "name": "Google Sheets"}, {"@type": "HowToTool", "name": "Slack"}], "step": [{"@type": "HowToStep", "position": 1, "text": "Import workflow.json into n8n."}, {"@type": "HowToStep", "position": 2, "text": "Add credentials: Anthropic (Header Auth, name x-api-key), Gmail, Google Sheets and Slack."}, {"@type": "HowToStep", "position": 3, "text": "Make a Call notes tab."}, {"@type": "HowToStep", "position": 4, "text": "Edit Config: your company domain so teammates aren't emailed, what you sell, your name, booking link and default Slack user."}, {"@type": "HowToStep", "position": 5, "text": "Send transcripts to the webhook. The body needs transcript; title, attendees and rep_slack are optional. Test on one old call first."}], "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "url": "https://mohsinjawad-gtm.github.io/workflows/post-call-follow-up/", "dateModified": "2026-12-16"}, {"@type": "SoftwareSourceCode", "name": "Post-call follow-up (n8n workflow)", "codeRepository": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit", "url": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/07-post-call-follow-up/workflow.json", "programmingLanguage": "n8n workflow JSON", "license": "https://opensource.org/licenses/MIT", "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it send the follow-up email?", "acceptedAnswer": {"@type": "Answer", "text": "No. It saves a Gmail draft. You read it, fix anything and send it."}}, {"@type": "Question", "name": "Which call recorders work?", "acceptedAnswer": {"@type": "Answer", "text": "Any that can post a transcript to a webhook directly or through Zapier or Make, including Fathom, Fireflies, tl;dv and Zoom."}}, {"@type": "Question", "name": "Will it make up what the prospect said?", "acceptedAnswer": {"@type": "Answer", "text": "Claude is told to only use what was said and to quote pains exactly. Missing info stays empty."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohsinjawad-gtm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://mohsinjawad-gtm.github.io/workflows/"}, {"@type": "ListItem", "position": 3, "name": "Post-call follow-up", "item": "https://mohsinjawad-gtm.github.io/workflows/post-call-follow-up/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main" class="mainnav">
+      <div class="free-wrap">
+        <button class="free-btn" type="button" aria-expanded="false" aria-controls="freebox" aria-label="Free tools, workflows and cheat sheets">FREE <b aria-hidden="true">?</b></button>
+        <div class="freebox" id="freebox" hidden>
+          <a href="/cheatsheets/"><span class="ftag">PDF</span><span>3 cheat sheets<small>Copy, paste, print</small></span></a>
+          <a href="/tools/stack-builder/"><span class="ftag">GAME</span><span>Stack builder<small>4 questions, your tool stack</small></span></a>
+          <a href="/tools/cold-email-planner/"><span class="ftag">TOOL</span><span>Cold email planner<small>Inboxes, cost and a DNS check</small></span></a>
+          <a href="/workflows/"><span class="ftag">N8N</span><span>10 free workflows<small>Import and run today</small></span></a>
+          <a class="fall" href="/tools/">See all free stuff</a>
+          <a class="fstory" href="/story/">My story</a>
+        </div>
+      </div>
+      <a class="story-link" href="/story/">My story</a>
+    </nav>
+    <a class="btn btn-main hire" href="/hire/">Hire me</a>
+    <div class="xp" hidden>
+      <span class="xp-lvl">LVL 1</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / Post-call follow-up</nav>
+    <span class="tag">QUEST 07 · FREE · ABOUT 15 MIN</span>
+    <h1 style="margin-top:18px">How to turn every sales call transcript into a follow-up email and CRM note with n8n</h1>
+    <p class="answer">Send a call transcript from Fathom, Fireflies, tl;dv or Zoom to an n8n webhook. Claude writes a summary, the prospect&#x27;s pains in their own words, next steps with owners, a CRM note and a follow-up email. The email is saved as a Gmail draft, never sent.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/07-post-call-follow-up/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/07-post-call-follow-up/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>summary</code></td><td>Under 40 words</td></tr><tr><td><code>pains</code></td><td>Short exact quotes from the prospect</td></tr><tr><td><code>next_steps</code></td><td>What, who owns it (us or them) and when, if a date was said</td></tr><tr><td><code>deal_risk</code></td><td>Low, medium or high</td></tr><tr><td><code>crm_note</code></td><td>3-5 lines to paste into the deal</td></tr><tr><td><code>follow_up_email</code></td><td>Saved in Gmail drafts, addressed to the outside attendees</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Webhook /call-ended → clean transcript → Claude: summary, pains, next steps, email
+    ├─ Google Sheet: Call notes
+    ├─ Gmail: save draft (never sends)
+    └─ Slack: DM the rep</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>Import <code>workflow.json</code> into n8n.</li><li>Add credentials: Anthropic (Header Auth, name <code>x-api-key</code>), Gmail, Google Sheets and Slack.</li><li>Make a <code>Call notes</code> tab.</li><li>Edit <b>Config</b>: your company domain so teammates aren't emailed, what you sell, your name, booking link and default Slack user.</li><li>Send transcripts to the webhook. The body needs <code>transcript</code>; <code>title</code>, <code>attendees</code> and <code>rep_slack</code> are optional. Test on one old call first.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>Transcripts can be plain text or a list of <code>{speaker, text}</code> lines.</li><li>Very long calls keep the start and the end, where intros and next steps usually are, to stay cheap.</li><li>If no next step was agreed, the email suggests one with your booking link.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Does it send the follow-up email?</summary><p>No. It saves a Gmail draft. You read it, fix anything and send it.</p></details><details><summary>Which call recorders work?</summary><p>Any that can post a transcript to a webhook directly or through Zapier or Make, including Fathom, Fireflies, tl;dv and Zoom.</p></details><details><summary>Will it make up what the prospect said?</summary><p>Claude is told to only use what was said and to quote pains exactly. Missing info stays empty.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>Anthropic API</li><li>Gmail</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 15 min. Running cost: under a cent per call. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Post-call follow-up">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/why-now-news-trigger/"><span class="emo" aria-hidden="true">📰</span><h3 style="margin:14px 0 6px">&quot;Why now&quot; news trigger</h3><p class="muted" style="font-size:15px;margin:0">Funding, launches and hiring news on your target accounts, with a first line for each, in one Slack digest every Monday.</p></a><a class="card" href="/workflows/stale-deal-digest/"><span class="emo" aria-hidden="true">🧊</span><h3 style="margin:14px 0 6px">Stale-deal digest</h3><p class="muted" style="font-size:15px;margin:0">Open deals with no next step, no activity or a passed close date, grouped by rep in one Slack post. No AI, no cost.</p></a><a class="card" href="/workflows/crm-hygiene-check/"><span class="emo" aria-hidden="true">🧹</span><h3 style="margin:14px 0 6px">CRM hygiene check</h3><p class="muted" style="font-size:15px;margin:0">Duplicates, bounced emails, role inboxes and missing fields, with a suggested fix for each in a sheet. Changes nothing.</p></a><a class="card" href="/workflows/google-maps-lead-list/"><span class="emo" aria-hidden="true">🗺️</span><h3 style="margin:14px 0 6px">Google Maps to call list</h3><p class="muted" style="font-size:15px;margin:0">Local businesses with emails, a fit score, quoted proof and a first line, in a sheet.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

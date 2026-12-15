@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to answer inbound leads in a minute with an n8n speed-to-lead router · free n8n workflow</title>
+<meta name="description" content="Point your form at an n8n webhook. It reads the lead&#x27;s website, has Claude score the fit with quotes as proof, assigns a rep by round robin, logs every lead to Google Sheets and posts hot leads to Slack with a drafted reply. Nothing is sent to the lead.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/speed-to-lead-router/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to answer inbound leads in a minute with an n8n speed-to-lead router · free n8n workflow">
+<meta property="og:description" content="Point your form at an n8n webhook. It reads the lead&#x27;s website, has Claude score the fit with quotes as proof, assigns a rep by round robin, logs every lead to Google Sheets and posts hot leads to Slack with a drafted reply. Nothing is sent to the lead.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/speed-to-lead-router/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://mohsinjawad-gtm.github.io/#me", "name": "Mohsin Jawad", "url": "https://mohsinjawad-gtm.github.io/"}, {"@type": "HowTo", "name": "How to answer inbound leads in a minute with an n8n speed-to-lead router", "description": "Point your form at an n8n webhook. It reads the lead's website, has Claude score the fit with quotes as proof, assigns a rep by round robin, logs every lead to Google Sheets and posts hot leads to Slack with a drafted reply. Nothing is sent to the lead.", "totalTime": "PT15M", "tool": [{"@type": "HowToTool", "name": "n8n"}, {"@type": "HowToTool", "name": "Anthropic API"}, {"@type": "HowToTool", "name": "Google Sheets"}, {"@type": "HowToTool", "name": "Slack"}], "step": [{"@type": "HowToStep", "position": 1, "text": "Import workflow.json into n8n."}, {"@type": "HowToStep", "position": 2, "text": "Add credentials: Anthropic (Header Auth, name x-api-key), Google Sheets and Slack."}, {"@type": "HowToStep", "position": 3, "text": "Make an Inbound leads tab and a #inbound Slack channel."}, {"@type": "HowToStep", "position": 4, "text": "Edit Config: what you sell, your ideal customer, your reps as a comma list, the hot score and your booking link."}, {"@type": "HowToStep", "position": 5, "text": "Point your form (Tally, Typeform, Webflow, HubSpot forms or Zapier) at the webhook URL and send 5 test leads before you activate it."}], "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "url": "https://mohsinjawad-gtm.github.io/workflows/speed-to-lead-router/", "dateModified": "2026-12-16"}, {"@type": "SoftwareSourceCode", "name": "Speed-to-lead router (n8n workflow)", "codeRepository": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit", "url": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/06-speed-to-lead/workflow.json", "programmingLanguage": "n8n workflow JSON", "license": "https://opensource.org/licenses/MIT", "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it reply to the lead by itself?", "acceptedAnswer": {"@type": "Answer", "text": "No. It drafts a reply and posts it in Slack. The rep reads it and sends it."}}, {"@type": "Question", "name": "Which forms work?", "acceptedAnswer": {"@type": "Answer", "text": "Anything that can send a POST request to a webhook: Tally, Typeform, Webflow, HubSpot forms, Jotform, or any form through Zapier or Make."}}, {"@type": "Question", "name": "What does it cost to run?", "acceptedAnswer": {"@type": "Answer", "text": "One Claude Haiku call per lead, which is a few cents per 100 leads, plus your n8n plan."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohsinjawad-gtm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://mohsinjawad-gtm.github.io/workflows/"}, {"@type": "ListItem", "position": 3, "name": "Speed-to-lead router", "item": "https://mohsinjawad-gtm.github.io/workflows/speed-to-lead-router/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main" class="mainnav">
+      <div class="free-wrap">
+        <button class="free-btn" type="button" aria-expanded="false" aria-controls="freebox" aria-label="Free tools, workflows and cheat sheets">FREE <b aria-hidden="true">?</b></button>
+        <div class="freebox" id="freebox" hidden>
+          <a href="/cheatsheets/"><span class="ftag">PDF</span><span>3 cheat sheets<small>Copy, paste, print</small></span></a>
+          <a href="/tools/stack-builder/"><span class="ftag">GAME</span><span>Stack builder<small>4 questions, your tool stack</small></span></a>
+          <a href="/tools/cold-email-planner/"><span class="ftag">TOOL</span><span>Cold email planner<small>Inboxes, cost and a DNS check</small></span></a>
+          <a href="/workflows/"><span class="ftag">N8N</span><span>10 free workflows<small>Import and run today</small></span></a>
+          <a class="fall" href="/tools/">See all free stuff</a>
+          <a class="fstory" href="/story/">My story</a>
+        </div>
+      </div>
+      <a class="story-link" href="/story/">My story</a>
+    </nav>
+    <a class="btn btn-main hire" href="/hire/">Hire me</a>
+    <div class="xp" hidden>
+      <span class="xp-lvl">LVL 1</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / Speed-to-lead router</nav>
+    <span class="tag">QUEST 06 · FREE · ABOUT 15 MIN</span>
+    <h1 style="margin-top:18px">How to answer inbound leads in a minute with an n8n speed-to-lead router</h1>
+    <p class="answer">Point your form at an n8n webhook. It reads the lead&#x27;s website, has Claude score the fit with quotes as proof, assigns a rep by round robin, logs every lead to Google Sheets and posts hot leads to Slack with a drafted reply. Nothing is sent to the lead.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/06-speed-to-lead/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/06-speed-to-lead/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>fit</code></td><td>0-100, with the reasons quoted from the form or their site</td></tr><tr><td><code>urgency</code></td><td>High if they asked for pricing, a demo or a call</td></tr><tr><td><code>rep</code></td><td>Picked by round robin from your list</td></tr><tr><td><code>draft_reply</code></td><td>Under 80 words, ends with your booking link</td></tr><tr><td><code>problem</code></td><td>Website not read, AI answer broke, no valid email</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Webhook /new-lead → clean the fields → read their homepage → Claude scores + drafts
+    → pick a rep ─┬─ Google Sheet: every lead
+                  └─ Hot? → Slack #inbound</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>Import <code>workflow.json</code> into n8n.</li><li>Add credentials: Anthropic (Header Auth, name <code>x-api-key</code>), Google Sheets and Slack.</li><li>Make an <code>Inbound leads</code> tab and a <code>#inbound</code> Slack channel.</li><li>Edit <b>Config</b>: what you sell, your ideal customer, your reps as a comma list, the hot score and your booking link.</li><li>Point your form (Tally, Typeform, Webflow, HubSpot forms or Zapier) at the webhook URL and send 5 test leads before you activate it.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>Common field names like <code>email</code>, <code>name</code>, <code>company</code>, <code>website</code> and <code>message</code> are picked up automatically.</li><li>A gmail.com lead isn't thrown away. It gets scored on what they wrote.</li><li>Want territories instead of round robin? Swap the <b>Pick a rep</b> code for a lookup on country or company size.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Does it reply to the lead by itself?</summary><p>No. It drafts a reply and posts it in Slack. The rep reads it and sends it.</p></details><details><summary>Which forms work?</summary><p>Anything that can send a POST request to a webhook: Tally, Typeform, Webflow, HubSpot forms, Jotform, or any form through Zapier or Make.</p></details><details><summary>What does it cost to run?</summary><p>One Claude Haiku call per lead, which is a few cents per 100 leads, plus your n8n plan.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>Anthropic API</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 15 min. Running cost: a few cents per 100 leads. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Speed-to-lead router">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/post-call-follow-up/"><span class="emo" aria-hidden="true">📝</span><h3 style="margin:14px 0 6px">Post-call follow-up</h3><p class="muted" style="font-size:15px;margin:0">A call transcript becomes a summary, next steps, a CRM note and a follow-up email waiting in Gmail drafts.</p></a><a class="card" href="/workflows/why-now-news-trigger/"><span class="emo" aria-hidden="true">📰</span><h3 style="margin:14px 0 6px">&quot;Why now&quot; news trigger</h3><p class="muted" style="font-size:15px;margin:0">Funding, launches and hiring news on your target accounts, with a first line for each, in one Slack digest every Monday.</p></a><a class="card" href="/workflows/stale-deal-digest/"><span class="emo" aria-hidden="true">🧊</span><h3 style="margin:14px 0 6px">Stale-deal digest</h3><p class="muted" style="font-size:15px;margin:0">Open deals with no next step, no activity or a passed close date, grouped by rep in one Slack post. No AI, no cost.</p></a><a class="card" href="/workflows/crm-hygiene-check/"><span class="emo" aria-hidden="true">🧹</span><h3 style="margin:14px 0 6px">CRM hygiene check</h3><p class="muted" style="font-size:15px;margin:0">Duplicates, bounced emails, role inboxes and missing fields, with a suggested fix for each in a sheet. Changes nothing.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

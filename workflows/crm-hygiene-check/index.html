@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find duplicate and broken contacts in HubSpot every week with n8n · free n8n workflow</title>
+<meta name="description" content="Every Sunday night this free n8n workflow reads your HubSpot contacts and lists duplicates, bounced or badly formed emails, role inboxes, personal emails on B2B contacts, missing company or title, and names in the wrong case. Each problem gets a suggested fix in a sheet. Nothing in HubSpot is changed.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/crm-hygiene-check/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to find duplicate and broken contacts in HubSpot every week with n8n · free n8n workflow">
+<meta property="og:description" content="Every Sunday night this free n8n workflow reads your HubSpot contacts and lists duplicates, bounced or badly formed emails, role inboxes, personal emails on B2B contacts, missing company or title, and names in the wrong case. Each problem gets a suggested fix in a sheet. Nothing in HubSpot is changed.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/crm-hygiene-check/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://mohsinjawad-gtm.github.io/#me", "name": "Mohsin Jawad", "url": "https://mohsinjawad-gtm.github.io/"}, {"@type": "HowTo", "name": "How to find duplicate and broken contacts in HubSpot every week with n8n", "description": "Every Sunday night this free n8n workflow reads your HubSpot contacts and lists duplicates, bounced or badly formed emails, role inboxes, personal emails on B2B contacts, missing company or title, and names in the wrong case. Each problem gets a suggested fix in a sheet. Nothing in HubSpot is changed.", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "n8n"}, {"@type": "HowToTool", "name": "HubSpot"}, {"@type": "HowToTool", "name": "Google Sheets"}, {"@type": "HowToTool", "name": "Slack"}], "step": [{"@type": "HowToStep", "position": 1, "text": "In HubSpot, create a private app with crm.objects.contacts.read."}, {"@type": "HowToStep", "position": 2, "text": "Import workflow.json into n8n and add the token as a HubSpot App Token credential, plus Google Sheets and Slack."}, {"@type": "HowToStep", "position": 3, "text": "Make a Fix list tab and a #revops channel."}, {"@type": "HowToStep", "position": 4, "text": "Edit Config: portalId and b2bOnly (turn it off if you sell to consumers)."}, {"@type": "HowToStep", "position": 5, "text": "Run it by hand once and read the Fix list before you activate it."}], "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "url": "https://mohsinjawad-gtm.github.io/workflows/crm-hygiene-check/", "dateModified": "2026-12-16"}, {"@type": "SoftwareSourceCode", "name": "CRM hygiene check (n8n workflow)", "codeRepository": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit", "url": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/10-crm-hygiene-check/workflow.json", "programmingLanguage": "n8n workflow JSON", "license": "https://opensource.org/licenses/MIT", "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it merge or edit contacts?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only reads contacts and writes a Fix list sheet. A person makes every change."}}, {"@type": "Question", "name": "What does it check?", "acceptedAnswer": {"@type": "Answer", "text": "Duplicate emails, same name and company with different emails, bounced or badly formed emails, role inboxes, personal emails on B2B contacts, missing company or title, and name casing."}}, {"@type": "Question", "name": "Does it use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every check is a simple rule, so it's free to run and easy to explain."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohsinjawad-gtm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://mohsinjawad-gtm.github.io/workflows/"}, {"@type": "ListItem", "position": 3, "name": "CRM hygiene check", "item": "https://mohsinjawad-gtm.github.io/workflows/crm-hygiene-check/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main" class="mainnav">
+      <div class="free-wrap">
+        <button class="free-btn" type="button" aria-expanded="false" aria-controls="freebox" aria-label="Free tools, workflows and cheat sheets">FREE <b aria-hidden="true">?</b></button>
+        <div class="freebox" id="freebox" hidden>
+          <a href="/cheatsheets/"><span class="ftag">PDF</span><span>3 cheat sheets<small>Copy, paste, print</small></span></a>
+          <a href="/tools/stack-builder/"><span class="ftag">GAME</span><span>Stack builder<small>4 questions, your tool stack</small></span></a>
+          <a href="/tools/cold-email-planner/"><span class="ftag">TOOL</span><span>Cold email planner<small>Inboxes, cost and a DNS check</small></span></a>
+          <a href="/workflows/"><span class="ftag">N8N</span><span>10 free workflows<small>Import and run today</small></span></a>
+          <a class="fall" href="/tools/">See all free stuff</a>
+          <a class="fstory" href="/story/">My story</a>
+        </div>
+      </div>
+      <a class="story-link" href="/story/">My story</a>
+    </nav>
+    <a class="btn btn-main hire" href="/hire/">Hire me</a>
+    <div class="xp" hidden>
+      <span class="xp-lvl">LVL 1</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / CRM hygiene check</nav>
+    <span class="tag">QUEST 10 · FREE · ABOUT 10 MIN</span>
+    <h1 style="margin-top:18px">How to find duplicate and broken contacts in HubSpot every week with n8n</h1>
+    <p class="answer">Every Sunday night this free n8n workflow reads your HubSpot contacts and lists duplicates, bounced or badly formed emails, role inboxes, personal emails on B2B contacts, missing company or title, and names in the wrong case. Each problem gets a suggested fix in a sheet. Nothing in HubSpot is changed.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/10-crm-hygiene-check/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/10-crm-hygiene-check/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>issue</code></td><td>What&#x27;s wrong with the contact</td></tr><tr><td><code>suggested_fix</code></td><td>For example &quot;Merge into contact 1042&quot; or &quot;Change JOHN to John&quot;</td></tr><tr><td><code>link</code></td><td>Straight to the contact in HubSpot</td></tr><tr><td><code>approved</code></td><td>Empty. A person fills it in before anything is changed</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Sundays 10pm → HubSpot: contacts (paged) → simple rules
+    ├─ Slack #revops: summary with counts
+    └─ Google Sheet: Fix list</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>In HubSpot, create a private app with <code>crm.objects.contacts.read</code>.</li><li>Import <code>workflow.json</code> into n8n and add the token as a HubSpot App Token credential, plus Google Sheets and Slack.</li><li>Make a <code>Fix list</code> tab and a <code>#revops</code> channel.</li><li>Edit <b>Config</b>: <code>portalId</code> and <code>b2bOnly</code> (turn it off if you sell to consumers).</li><li>Run it by hand once and read the Fix list before you activate it.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>It reads up to 2,000 contacts per run. Raise <code>maxRequests</code> in the HubSpot node for more.</li><li>Missing companies are guessed from the email domain, and labelled as a guess.</li><li>Merges can't easily be undone, so it suggests them and a person approves each one.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Does it merge or edit contacts?</summary><p>No. It only reads contacts and writes a Fix list sheet. A person makes every change.</p></details><details><summary>What does it check?</summary><p>Duplicate emails, same name and company with different emails, bounced or badly formed emails, role inboxes, personal emails on B2B contacts, missing company or title, and name casing.</p></details><details><summary>Does it use AI?</summary><p>No. Every check is a simple rule, so it&#x27;s free to run and easy to explain.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>HubSpot</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 10 min. Running cost: free to run, no ai calls. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=CRM hygiene check">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/google-maps-lead-list/"><span class="emo" aria-hidden="true">🗺️</span><h3 style="margin:14px 0 6px">Google Maps to call list</h3><p class="muted" style="font-size:15px;margin:0">Local businesses with emails, a fit score, quoted proof and a first line, in a sheet.</p></a><a class="card" href="/workflows/meeting-prep-brief/"><span class="emo" aria-hidden="true">📅</span><h3 style="margin:14px 0 6px">Meeting-prep brief</h3><p class="muted" style="font-size:15px;margin:0">An hour before any call with an outside company, a short brief with sources lands in your Slack DMs.</p></a><a class="card" href="/workflows/reply-triage/"><span class="emo" aria-hidden="true">📥</span><h3 style="margin:14px 0 6px">Reply triage</h3><p class="muted" style="font-size:15px;margin:0">Sorts every reply, pings you about the hot ones and drafts your answer in Gmail. You hit send.</p></a><a class="card" href="/workflows/hiring-signal-radar/"><span class="emo" aria-hidden="true">🧲</span><h3 style="margin:14px 0 6px">Hiring-signal radar</h3><p class="muted" style="font-size:15px;margin:0">Finds companies hiring for roles you care about and tells you who to email, why now and what to say.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get a weekly &quot;why now&quot; news digest on your target accounts with n8n · free n8n workflow</title>
+<meta name="description" content="Every Monday this free n8n workflow checks Google News for each company in your target account list, has Claude keep only news that gives you a real reason to reach out, and posts one Slack digest with a first line for each account. It needs no news API key.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/why-now-news-trigger/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to get a weekly &quot;why now&quot; news digest on your target accounts with n8n · free n8n workflow">
+<meta property="og:description" content="Every Monday this free n8n workflow checks Google News for each company in your target account list, has Claude keep only news that gives you a real reason to reach out, and posts one Slack digest with a first line for each account. It needs no news API key.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/why-now-news-trigger/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://mohsinjawad-gtm.github.io/#me", "name": "Mohsin Jawad", "url": "https://mohsinjawad-gtm.github.io/"}, {"@type": "HowTo", "name": "How to get a weekly \"why now\" news digest on your target accounts with n8n", "description": "Every Monday this free n8n workflow checks Google News for each company in your target account list, has Claude keep only news that gives you a real reason to reach out, and posts one Slack digest with a first line for each account. It needs no news API key.", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "n8n"}, {"@type": "HowToTool", "name": "Anthropic API"}, {"@type": "HowToTool", "name": "Google Sheets"}, {"@type": "HowToTool", "name": "Slack"}], "step": [{"@type": "HowToStep", "position": 1, "text": "Import workflow.json into n8n."}, {"@type": "HowToStep", "position": 2, "text": "Add credentials: Anthropic (Header Auth, name x-api-key), Google Sheets and Slack."}, {"@type": "HowToStep", "position": 3, "text": "Make a Target accounts tab with a company column, a Why-now log tab and a #why-now channel."}, {"@type": "HowToStep", "position": 4, "text": "Edit Config: what you sell, the minimum relevance and the account cap."}, {"@type": "HowToStep", "position": 5, "text": "Run it once by hand with 10 accounts, then activate it."}], "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "url": "https://mohsinjawad-gtm.github.io/workflows/why-now-news-trigger/", "dateModified": "2026-12-16"}, {"@type": "SoftwareSourceCode", "name": "\"Why now\" news trigger (n8n workflow)", "codeRepository": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit", "url": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/08-why-now-news-trigger/workflow.json", "programmingLanguage": "n8n workflow JSON", "license": "https://opensource.org/licenses/MIT", "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a news API?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads the public Google News RSS feed, which needs no key."}}, {"@type": "Question", "name": "Will I see the same story twice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It remembers every link it has shown you for 60 days."}}, {"@type": "Question", "name": "How many accounts can it check?", "acceptedAnswer": {"@type": "Answer", "text": "Up to the cap in Config, 50 by default. Raise it once you trust the results."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohsinjawad-gtm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://mohsinjawad-gtm.github.io/workflows/"}, {"@type": "ListItem", "position": 3, "name": "\"Why now\" news trigger", "item": "https://mohsinjawad-gtm.github.io/workflows/why-now-news-trigger/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main" class="mainnav">
+      <div class="free-wrap">
+        <button class="free-btn" type="button" aria-expanded="false" aria-controls="freebox" aria-label="Free tools, workflows and cheat sheets">FREE <b aria-hidden="true">?</b></button>
+        <div class="freebox" id="freebox" hidden>
+          <a href="/cheatsheets/"><span class="ftag">PDF</span><span>3 cheat sheets<small>Copy, paste, print</small></span></a>
+          <a href="/tools/stack-builder/"><span class="ftag">GAME</span><span>Stack builder<small>4 questions, your tool stack</small></span></a>
+          <a href="/tools/cold-email-planner/"><span class="ftag">TOOL</span><span>Cold email planner<small>Inboxes, cost and a DNS check</small></span></a>
+          <a href="/workflows/"><span class="ftag">N8N</span><span>10 free workflows<small>Import and run today</small></span></a>
+          <a class="fall" href="/tools/">See all free stuff</a>
+          <a class="fstory" href="/story/">My story</a>
+        </div>
+      </div>
+      <a class="story-link" href="/story/">My story</a>
+    </nav>
+    <a class="btn btn-main hire" href="/hire/">Hire me</a>
+    <div class="xp" hidden>
+      <span class="xp-lvl">LVL 1</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / &quot;Why now&quot; news trigger</nav>
+    <span class="tag">QUEST 08 · FREE · ABOUT 10 MIN</span>
+    <h1 style="margin-top:18px">How to get a weekly &quot;why now&quot; news digest on your target accounts with n8n</h1>
+    <p class="answer">Every Monday this free n8n workflow checks Google News for each company in your target account list, has Claude keep only news that gives you a real reason to reach out, and posts one Slack digest with a first line for each account. It needs no news API key.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/08-why-now-news-trigger/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/08-why-now-news-trigger/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>signal</code></td><td>Funding, launch, hiring, new exec, expansion, partnership</td></tr><tr><td><code>relevance</code></td><td>0-100: how likely this makes them need what you sell now</td></tr><tr><td><code>why_now</code></td><td>One line you can say on a call</td></tr><tr><td><code>headline + link</code></td><td>The source, so you can read it first</td></tr><tr><td><code>first_line</code></td><td>A casual opener that mentions the news</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Mondays 8am → &quot;Target accounts&quot; tab → Google News RSS per company (7 days)
+    → skip links already seen → Claude: reason to reach out?
+    → keep relevance ≥ 60 → Slack digest + Sheet log</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>Import <code>workflow.json</code> into n8n.</li><li>Add credentials: Anthropic (Header Auth, name <code>x-api-key</code>), Google Sheets and Slack.</li><li>Make a <code>Target accounts</code> tab with a <code>company</code> column, a <code>Why-now log</code> tab and a <code>#why-now</code> channel.</li><li>Edit <b>Config</b>: what you sell, the minimum relevance and the account cap.</li><li>Run it once by hand with 10 accounts, then activate it.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>Use full company names. "Acme Robotics" finds better news than "Acme".</li><li>No relevant news means no Slack post, so quiet weeks stay quiet.</li><li>Layoff news usually scores low on purpose. Don't open with someone's bad week.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Do I need a news API?</summary><p>No. It reads the public Google News RSS feed, which needs no key.</p></details><details><summary>Will I see the same story twice?</summary><p>No. It remembers every link it has shown you for 60 days.</p></details><details><summary>How many accounts can it check?</summary><p>Up to the cap in Config, 50 by default. Raise it once you trust the results.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>Anthropic API</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 10 min. Running cost: a few cents per 100 accounts. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Why now news trigger">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/stale-deal-digest/"><span class="emo" aria-hidden="true">🧊</span><h3 style="margin:14px 0 6px">Stale-deal digest</h3><p class="muted" style="font-size:15px;margin:0">Open deals with no next step, no activity or a passed close date, grouped by rep in one Slack post. No AI, no cost.</p></a><a class="card" href="/workflows/crm-hygiene-check/"><span class="emo" aria-hidden="true">🧹</span><h3 style="margin:14px 0 6px">CRM hygiene check</h3><p class="muted" style="font-size:15px;margin:0">Duplicates, bounced emails, role inboxes and missing fields, with a suggested fix for each in a sheet. Changes nothing.</p></a><a class="card" href="/workflows/google-maps-lead-list/"><span class="emo" aria-hidden="true">🗺️</span><h3 style="margin:14px 0 6px">Google Maps to call list</h3><p class="muted" style="font-size:15px;margin:0">Local businesses with emails, a fit score, quoted proof and a first line, in a sheet.</p></a><a class="card" href="/workflows/meeting-prep-brief/"><span class="emo" aria-hidden="true">📅</span><h3 style="margin:14px 0 6px">Meeting-prep brief</h3><p class="muted" style="font-size:15px;margin:0">An hour before any call with an outside company, a short brief with sources lands in your Slack DMs.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

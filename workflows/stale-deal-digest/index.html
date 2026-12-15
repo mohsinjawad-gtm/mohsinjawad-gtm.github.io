@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find stale deals in HubSpot every morning with a free n8n workflow · free n8n workflow</title>
+<meta name="description" content="Every weekday morning this n8n workflow reads your open HubSpot deals and flags the ones going stale: no next step, no activity for 14 days, a close date that already passed, or no amount. It posts one Slack message grouped by rep, worst first, and never edits a deal.">
+<link rel="canonical" href="https://mohsinjawad-gtm.github.io/workflows/stale-deal-digest/">
+<meta name="author" content="Mohsin Jawad">
+<meta name="theme-color" content="#07080D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohsin Jawad">
+<meta property="og:title" content="How to find stale deals in HubSpot every morning with a free n8n workflow · free n8n workflow">
+<meta property="og:description" content="Every weekday morning this n8n workflow reads your open HubSpot deals and flags the ones going stale: no next step, no activity for 14 days, a close date that already passed, or no amount. It posts one Slack message grouped by rep, worst first, and never edits a deal.">
+<meta property="og:url" content="https://mohsinjawad-gtm.github.io/workflows/stale-deal-digest/">
+<meta property="og:image" content="https://mohsinjawad-gtm.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://mohsinjawad-gtm.github.io/#me", "name": "Mohsin Jawad", "url": "https://mohsinjawad-gtm.github.io/"}, {"@type": "HowTo", "name": "How to find stale deals in HubSpot every morning with a free n8n workflow", "description": "Every weekday morning this n8n workflow reads your open HubSpot deals and flags the ones going stale: no next step, no activity for 14 days, a close date that already passed, or no amount. It posts one Slack message grouped by rep, worst first, and never edits a deal.", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "n8n"}, {"@type": "HowToTool", "name": "HubSpot"}, {"@type": "HowToTool", "name": "Google Sheets"}, {"@type": "HowToTool", "name": "Slack"}], "step": [{"@type": "HowToStep", "position": 1, "text": "In HubSpot, create a private app with crm.objects.deals.read and crm.objects.owners.read."}, {"@type": "HowToStep", "position": 2, "text": "Import workflow.json into n8n and add the token as a HubSpot App Token credential, plus Google Sheets and Slack."}, {"@type": "HowToStep", "position": 3, "text": "Make a Stale deals tab and a #pipeline channel."}, {"@type": "HowToStep", "position": 4, "text": "Edit Config: staleDays, portalId (the number in your HubSpot URL) and maxPerRep."}, {"@type": "HowToStep", "position": 5, "text": "Run it once by hand, then activate it."}], "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "url": "https://mohsinjawad-gtm.github.io/workflows/stale-deal-digest/", "dateModified": "2026-12-16"}, {"@type": "SoftwareSourceCode", "name": "Stale-deal digest (n8n workflow)", "codeRepository": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit", "url": "https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/09-stale-deal-digest/workflow.json", "programmingLanguage": "n8n workflow JSON", "license": "https://opensource.org/licenses/MIT", "author": {"@id": "https://mohsinjawad-gtm.github.io/#me"}, "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it change my deals?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only reads deals and owners. Nothing is written back to HubSpot."}}, {"@type": "Question", "name": "What counts as stale?", "acceptedAnswer": {"@type": "Answer", "text": "No next step, no sales activity for 14 days (you can change it), a close date in the past, or no amount."}}, {"@type": "Question", "name": "Does it cost anything to run?", "acceptedAnswer": {"@type": "Answer", "text": "No AI is used, so there's no cost per deal beyond your n8n plan."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohsinjawad-gtm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Workflows", "item": "https://mohsinjawad-gtm.github.io/workflows/"}, {"@type": "ListItem", "position": 3, "name": "Stale-deal digest", "item": "https://mohsinjawad-gtm.github.io/workflows/stale-deal-digest/"}]}]}</script>
+</head>
+<body data-page="quest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="/">Mohsin Jawad</a>
+    <nav aria-label="Main" class="mainnav">
+      <div class="free-wrap">
+        <button class="free-btn" type="button" aria-expanded="false" aria-controls="freebox" aria-label="Free tools, workflows and cheat sheets">FREE <b aria-hidden="true">?</b></button>
+        <div class="freebox" id="freebox" hidden>
+          <a href="/cheatsheets/"><span class="ftag">PDF</span><span>3 cheat sheets<small>Copy, paste, print</small></span></a>
+          <a href="/tools/stack-builder/"><span class="ftag">GAME</span><span>Stack builder<small>4 questions, your tool stack</small></span></a>
+          <a href="/tools/cold-email-planner/"><span class="ftag">TOOL</span><span>Cold email planner<small>Inboxes, cost and a DNS check</small></span></a>
+          <a href="/workflows/"><span class="ftag">N8N</span><span>10 free workflows<small>Import and run today</small></span></a>
+          <a class="fall" href="/tools/">See all free stuff</a>
+          <a class="fstory" href="/story/">My story</a>
+        </div>
+      </div>
+      <a class="story-link" href="/story/">My story</a>
+    </nav>
+    <a class="btn btn-main hire" href="/hire/">Hire me</a>
+    <div class="xp" hidden>
+      <span class="xp-lvl">LVL 1</span>
+      <span class="xp-bar" aria-hidden="true"><span class="xp-fill"></span></span>
+      <span class="xp-num">0 XP</span>
+      <button class="trophy" type="button" aria-expanded="false" aria-controls="ach">★ <span class="count">0/16</span></button>
+    </div>
+  </div>
+</header>
+<div class="ach-panel" id="ach" role="dialog" aria-label="Achievements">
+  <h3>ACHIEVEMENTS</h3>
+  <ul></ul>
+  <button class="reset" type="button">Reset progress</button>
+</div>
+<div class="toasts" aria-live="polite"></div>
+<main id="main" class="page">
+  <article class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/workflows/">Workflows</a> / Stale-deal digest</nav>
+    <span class="tag">QUEST 09 · FREE · ABOUT 10 MIN</span>
+    <h1 style="margin-top:18px">How to find stale deals in HubSpot every morning with a free n8n workflow</h1>
+    <p class="answer">Every weekday morning this n8n workflow reads your open HubSpot deals and flags the ones going stale: no next step, no activity for 14 days, a close date that already passed, or no amount. It posts one Slack message grouped by rep, worst first, and never edits a deal.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="https://raw.githubusercontent.com/mohsinjawad-gtm/gtm-automation-toolkit/main/n8n/09-stale-deal-digest/workflow.json">Get workflow.json</a>
+      <a class="btn btn-ghost" href="https://github.com/mohsinjawad-gtm/gtm-automation-toolkit/blob/main/n8n/09-stale-deal-digest/workflow.json">View on GitHub</a>
+    </div>
+    <div class="page-grid">
+      <div class="prose">
+        <h2>What you get</h2>
+        <table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>owner</code></td><td>The rep who owns the deal</td></tr><tr><td><code>issues</code></td><td>Every problem found, like &quot;quiet 20d, no next step&quot;</td></tr><tr><td><code>days_quiet</code></td><td>Days since the last sales activity</td></tr><tr><td><code>close_date</code></td><td>Flagged if it already passed</td></tr><tr><td><code>link</code></td><td>Straight to the deal in HubSpot</td></tr></tbody></table>
+        <h2>How it works</h2>
+        <pre>Weekdays 8:30am → HubSpot: open deals (paged) + owners → flag stale deals
+    ├─ Slack #pipeline: one digest, grouped by rep
+    └─ Google Sheet: Stale deals</pre>
+        <h2>Set it up</h2>
+        <ol class="steps"><li>In HubSpot, create a private app with <code>crm.objects.deals.read</code> and <code>crm.objects.owners.read</code>.</li><li>Import <code>workflow.json</code> into n8n and add the token as a HubSpot App Token credential, plus Google Sheets and Slack.</li><li>Make a <code>Stale deals</code> tab and a <code>#pipeline</code> channel.</li><li>Edit <b>Config</b>: <code>staleDays</code>, <code>portalId</code> (the number in your HubSpot URL) and <code>maxPerRep</code>.</li><li>Run it once by hand, then activate it.</li></ol>
+        <h2>Good to know</h2>
+        <ul><li>It only reads HubSpot. The rep fixes the deal, so the rep owns it.</li><li>No AI, so every flag has a plain rule you can explain in a pipeline review.</li><li>Using Salesforce or Pipedrive? Swap the two HubSpot nodes. The flag logic stays the same.</li></ul>
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Does it change my deals?</summary><p>No. It only reads deals and owners. Nothing is written back to HubSpot.</p></details><details><summary>What counts as stale?</summary><p>No next step, no sales activity for 14 days (you can change it), a close date in the past, or no amount.</p></details><details><summary>Does it cost anything to run?</summary><p>No AI is used, so there&#x27;s no cost per deal beyond your n8n plan.</p></details></div>
+      </div>
+      <aside class="side">
+        <div class="card"><h3>Loadout</h3><ul><li>n8n</li><li>HubSpot</li><li>Google Sheets</li><li>Slack</li></ul><p class="muted" style="font-size:14px;margin:12px 0 0">Setup: about 10 min. Running cost: free to run, no ai calls. Credentials are left empty in the file. Add your own in n8n.</p></div>
+        <div class="card"><h3>Want this built for your team?</h3><p class="muted" style="font-size:15px">I set these up, connect them to your CRM and train your reps.</p><a class="btn btn-main" href="mailto:mohsin.salespro@gmail.com?subject=Stale-deal digest">Email Mohsin</a></div>
+      </aside>
+    </div>
+    <section class="block" aria-labelledby="more-h">
+      <h2 id="more-h" style="font-size:32px;margin-bottom:24px">More quests</h2>
+      <div class="related"><a class="card" href="/workflows/crm-hygiene-check/"><span class="emo" aria-hidden="true">🧹</span><h3 style="margin:14px 0 6px">CRM hygiene check</h3><p class="muted" style="font-size:15px;margin:0">Duplicates, bounced emails, role inboxes and missing fields, with a suggested fix for each in a sheet. Changes nothing.</p></a><a class="card" href="/workflows/google-maps-lead-list/"><span class="emo" aria-hidden="true">🗺️</span><h3 style="margin:14px 0 6px">Google Maps to call list</h3><p class="muted" style="font-size:15px;margin:0">Local businesses with emails, a fit score, quoted proof and a first line, in a sheet.</p></a><a class="card" href="/workflows/meeting-prep-brief/"><span class="emo" aria-hidden="true">📅</span><h3 style="margin:14px 0 6px">Meeting-prep brief</h3><p class="muted" style="font-size:15px;margin:0">An hour before any call with an outside company, a short brief with sources lands in your Slack DMs.</p></a><a class="card" href="/workflows/reply-triage/"><span class="emo" aria-hidden="true">📥</span><h3 style="margin:14px 0 6px">Reply triage</h3><p class="muted" style="font-size:15px;margin:0">Sorts every reply, pings you about the hot ones and drafts your answer in Gmail. You hit send.</p></a></div>
+    </section>
+    <footer>
+  <span>Mohsin Jawad, GTM automation engineer. Progress is saved only in your browser.</span>
+  <span><a href="/workflows/">All workflows</a> · <a href="https://www.linkedin.com/in/mohsinjawad/">LinkedIn</a> · <a href="https://github.com/mohsinjawad-gtm">GitHub</a> · <a href="https://github.com/mohsinjawad-gtm/mohsinjawad-gtm.github.io">Source</a></span>
+</footer>
+  </article>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -156,43 +156,118 @@
     document.addEventListener('visibilitychange', () => { const was = running; running = !document.hidden; if (running && !was && !reduce) raf = requestAnimationFrame(frame); });
   }
 
-  /* ---------- Demo ---------- */
-  const btn = $('#run');
-  if (btn) {
-    const steps = [
-      'New signal: Northside Dental, Austin (made-up sample)',
-      'Apify: found on Google Maps, 4.8 stars from 212 reviews, homepage read',
-      'Clay: 3 dentists listed, practice owner identified',
-      'Claude: fit 84/100, quoted "implants and same-day crowns"',
-      'Good fit? 84 is over 70, so it goes to a rep',
-      'Rep review: row added with a draft. Nothing was sent. The rep decides.',
+  /* ---------- Demo: three workflow runs that slide in one after another ---------- */
+  const runsEl = $('.runs');
+  if (runsEl) {
+    const RUNS = [
+      { pick: 0, steps: [
+        [0, 'New signal: Northside Dental, Austin (made-up sample)', '+100'],
+        [1, 'Apify: found on Google Maps, 4.8 stars from 212 reviews, homepage read', '+100'],
+        [2, 'Clay: 3 dentists listed, practice owner identified', '+100'],
+        [3, 'Claude: fit 84/100, quoted "implants and same-day crowns"', '+84 FIT', 840],
+        [4, 'Good fit? 84 is over 70, so it goes to a rep', '+100'],
+        [5, 'Rep review: row added with a draft. Nothing was sent. The rep decides.', '+100'],
+      ] },
+      { pick: 0, steps: [
+        [0, 'Every 15 min: checking your calendar (made-up sample)', '+100'],
+        [1, 'Google Calendar: "Intro call" at 2:30 PM, 1 guest from outside your company', '+100'],
+        [2, 'Outside only: teammates and personal emails skipped, so no brief for internal calls', '+100'],
+        [3, 'Read site: homepage and /about page read, 2 sources', '+100'],
+        [4, 'Claude: brief written, every fact tagged with its source, guesses marked as guesses', '+2 SOURCES', 620],
+        [5, 'Slack DM: brief landed 58 minutes before the call. Nothing was sent to the prospect.', '+100'],
+      ] },
+      { pick: 0, steps: [
+        [0, 'Gmail: new reply from Priya at Fernway Labs (made-up sample)', '+100'],
+        [1, 'Claude: labelled "interested", 92% sure. She asks if it works with HubSpot', '+92% SURE', 920],
+        [2, 'Sheet: logged with a summary and the next step', '+100'],
+        [3, 'Hot? Interested and referral replies get a draft and a Slack ping', '+100'],
+        [4, 'Gmail draft: answer saved in her thread. Nothing was sent. You read it and hit send.', '+100'],
+      ] },
     ];
-    const row = ['Northside Dental', '84', 'Same-day crowns usually mean a packed chair schedule. How are new patients booking?', '"implants and same-day crowns"', 'waiting for rep'];
-    const nodes = $$('.flow .node'), wires = $$('.flow > .wire'), yes = $('.branch .row:first-child .wire');
-    const log = $('#log'), tr = $('#row'), score = $('#score');
+    const HOLD = 6000, SLIDE = 750;
+    const view = $('.runs-view', runsEl), track = $('.runs-track', runsEl), slides = $$('.run', runsEl), dots = $$('.rdot', runsEl);
+    const now = $('.runs-now', runsEl), pauseBtn = $('.pause', runsEl);
     const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-    let running = false, pts = 0;
-    const pop = (el, txt) => { if (reduce) return; const p = document.createElement('span'); p.className = 'pop'; p.textContent = txt; const r = el.getBoundingClientRect(), b = $('.board').getBoundingClientRect(); p.style.left = (r.left - b.left + r.width / 2 - 20) + 'px'; p.style.top = (r.top - b.top - 6) + 'px'; $('.board').appendChild(p); setTimeout(() => p.remove(), 1200); };
-    async function run() {
-      if (running) return; running = true; btn.disabled = true; btn.textContent = 'Running…'; pts = 0; score.textContent = 'SCORE 0000';
-      nodes.forEach(n => n.classList.remove('active', 'done', 'skipped')); [...wires, yes].forEach(w => w.classList.remove('on'));
-      tr.className = 'empty'; tr.innerHTML = '<td>…</td><td>…</td><td>The row fills in when the run finishes.</td><td>…</td><td>…</td>';
-      for (let i = 0; i < steps.length; i++) {
-        const n = nodes[i]; n.classList.add('active');
-        const [h, ...rest] = steps[i].split(':'); log.innerHTML = `<b>${h}:</b>${rest.join(':')}`;
-        await wait(800);
-        n.classList.remove('active'); n.classList.add('done'); pts += i === 3 ? 840 : 100; score.textContent = 'SCORE ' + String(pts).padStart(4, '0');
-        pop(n, i === 3 ? '+84 FIT' : '+100');
-        const w = i < 4 ? wires[i] : i === 4 ? yes : null; if (w) { w.classList.add('on'); await wait(420); }
+    let cur = 0, token = 0, busy = false, userPaused = false, hovering = false, visible = false, started = false, timer = 0;
+    runsEl.style.setProperty('--next', HOLD + 'ms');
+
+    const parts = sl => {
+      const flow = $('.flow', sl);
+      return { nodes: $$('.node', flow), top: $$(':scope > .node', flow).length, wires: $$(':scope > .wire', flow), bwires: $$('.branch .wire', flow),
+        log: $('.log', sl), score: $('.score', sl), btn: $('.play', sl), result: $('.result', sl), board: $('.board', sl) };
+    };
+    const pop = (board, el, txt) => { if (reduce) return; const p = document.createElement('span'); p.className = 'pop'; p.textContent = txt; const r = el.getBoundingClientRect(), b = board.getBoundingClientRect(); p.style.left = (r.left - b.left + r.width / 2 - 20) + 'px'; p.style.top = (r.top - b.top - 6) + 'px'; board.appendChild(p); setTimeout(() => p.remove(), 1200); };
+    const reset = i => {
+      const q = parts(slides[i]);
+      q.nodes.forEach(n => n.classList.remove('active', 'done', 'skipped')); [...q.wires, ...q.bwires].forEach(w => w.classList.remove('on'));
+      q.score.textContent = 'SCORE 0000'; q.result.classList.remove('fill'); q.result.classList.add('pending');
+      q.btn.disabled = false; q.btn.textContent = 'Play'; q.log.innerHTML = 'Press <b>Play</b> to watch it run.';
+    };
+    const fit = () => { view.style.height = slides[cur].offsetHeight + 'px'; };
+    const blocked = () => userPaused || hovering || !visible || document.hidden;
+
+    async function run(i) {
+      const my = ++token; busy = true; clearTimeout(timer); dots.forEach(d => d.classList.remove('timing'));
+      reset(i); const q = parts(slides[i]), R = RUNS[i]; let pts = 0;
+      q.btn.disabled = true; q.btn.textContent = 'Running…'; fit();
+      for (const [n, text, label, add] of R.steps) {
+        const node = q.nodes[n]; node.classList.add('active');
+        const [h, ...rest] = text.split(':'); q.log.innerHTML = `<b>${h}:</b>${rest.join(':')}`;
+        await wait(800); if (my !== token) return;
+        node.classList.remove('active'); node.classList.add('done'); pts += add || 100; q.score.textContent = 'SCORE ' + String(pts).padStart(4, '0');
+        pop(q.board, node, label);
+        const w = n < q.top - 1 ? q.wires[n] : n === q.top - 1 ? q.bwires[R.pick] : null;
+        if (w) { w.classList.add('on'); await wait(420); if (my !== token) return; }
       }
-      nodes[6].classList.add('skipped');
-      tr.className = 'fill'; tr.innerHTML = row.map((v, i) => `<td${i === 1 ? ' class="fit"' : ''}>${v}</td>`).join('');
-      btn.disabled = false; btn.textContent = 'Play again'; running = false;
+      q.nodes.slice(q.top).forEach((n, k) => { if (k !== R.pick) n.classList.add('skipped'); });
+      q.result.classList.remove('pending'); q.result.classList.add('fill');
+      q.btn.disabled = false; q.btn.textContent = 'Play again'; busy = false; fit();
       award('demo-run');
+      if (!reduce) countdown(my);
     }
-    btn.addEventListener('click', run);
-    const auto = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { auto.disconnect(); setTimeout(run, reduce ? 0 : 500); } }, { threshold: .5 });
-    auto.observe($('.board'));
+    // After a run, give people time to read the result, then slide to the next one.
+    function countdown(my) {
+      const d = dots[(cur + 1) % slides.length]; let left = HOLD, last = performance.now();
+      d.classList.add('timing'); runsEl.classList.toggle('paused', blocked());
+      const tick = () => {
+        if (my !== token) return;
+        const t = performance.now(), off = blocked(); runsEl.classList.toggle('paused', off);
+        if (!off) left -= t - last; last = t;
+        if (left <= 0) { go(cur + 1, true); return; }
+        timer = setTimeout(tick, 100);
+      };
+      timer = setTimeout(tick, 100);
+    }
+    function go(n, andRun) {
+      token++; clearTimeout(timer); busy = false;
+      cur = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(${-100 * cur}%)`;
+      slides.forEach((sl, k) => { const on = k === cur; if (on) { sl.removeAttribute('aria-hidden'); sl.inert = false; } else { sl.setAttribute('aria-hidden', 'true'); sl.inert = true; } });
+      dots.forEach((d, k) => { d.setAttribute('aria-selected', k === cur ? 'true' : 'false'); d.classList.remove('timing'); });
+      now.innerHTML = `<b>RUN ${cur + 1}/${slides.length}</b> <span>${$('.rdot[aria-selected="true"]', runsEl).getAttribute('aria-label').replace(/^Run \d+: /, '')}</span>`;
+      reset(cur); fit();
+      if (andRun) { const my = token; setTimeout(() => { if (my === token) run(cur); }, reduce ? 0 : SLIDE); }
+    }
+
+    slides.forEach((sl, k) => { $('.play', sl).addEventListener('click', () => { if (k === cur && !busy) run(k); }); if (k) sl.inert = true; });
+    $('.prev', runsEl).addEventListener('click', () => go(cur - 1, true));
+    $('.next', runsEl).addEventListener('click', () => go(cur + 1, true));
+    dots.forEach((d, k) => d.addEventListener('click', () => { if (k !== cur) go(k, true); }));
+    pauseBtn.addEventListener('click', () => { userPaused = !userPaused; pauseBtn.setAttribute('aria-pressed', userPaused); pauseBtn.textContent = userPaused ? 'Auto-play' : 'Pause'; });
+    runsEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    runsEl.addEventListener('pointerleave', () => { hovering = false; });
+    runsEl.addEventListener('focusin', () => { hovering = true; });
+    runsEl.addEventListener('focusout', e => { if (!runsEl.contains(e.relatedTarget)) hovering = false; });
+    let sx = null;
+    view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sx = [e.clientX, e.clientY]; });
+    view.addEventListener('pointerup', e => { if (!sx) return; const dx = e.clientX - sx[0], dy = e.clientY - sx[1]; sx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1), true); });
+    addEventListener('resize', fit);
+    slides.forEach((_, k) => reset(k)); fit();
+    if (reduce) { userPaused = true; pauseBtn.hidden = true; }
+    new IntersectionObserver(es => {
+      visible = es.some(e => e.isIntersecting);
+      if (visible && !started) { started = true; setTimeout(() => run(cur), reduce ? 0 : 500); }
+    }, { threshold: .1 }).observe(view);
   }
 
   renderHud();
@@ -592,6 +667,13 @@
   const fail = () => { fig.classList.add('missing'); relayout(); };
   if (img.complete && !img.naturalWidth) fail(); else img.addEventListener('error', fail);
   img.addEventListener('load', relayout);
+
+  // Plant sway layers, boot-up on first paint, pause when off-screen.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    scene.insertAdjacentHTML('beforeend', '<span class="leaf top" aria-hidden="true"></span><span class="leaf side" aria-hidden="true"></span>');
+    scene.classList.add('boot'); setTimeout(() => scene.classList.remove('boot'), 1300);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { scene.classList.toggle('paused', !e.isIntersecting); fig.classList.toggle('paused', !e.isIntersecting); }).observe(fig);
+  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const L = [[90.64,28.59,1.85,1.38],[92.9,28.59,1.65,1.28],[92.7,31.24,0.51,0.53],[96.91,31.67,2.26,1.38],[92.08,33.16,0.41,0.53],[92.8,33.26,0.51,0.43],[92.8,35.18,0.51,0.53],[98.66,36.45,0.62,0.43],[92.9,37.09,0.41,0.53],[98.66,37.09,0.62,0.53],[92.08,38.47,0.41,0.43],[98.87,38.58,0.41,0.32],[93.0,40.38,0.31,0.53],[98.66,42.19,0.62,0.64],[87.65,42.83,0.82,0.74],[89.3,42.83,0.82,0.74],[98.05,44.31,0.51,0.43],[93.31,44.95,0.51,0.53],[87.76,45.06,0.72,0.64],[89.3,45.06,0.72,0.85],[92.08,46.23,0.51,0.53],[89.3,46.97,0.82,1.06],[87.65,47.18,0.82,0.85],[93.31,47.5,0.51,0.53],[95.99,47.5,0.62,0.53],[97.43,47.5,1.13,0.53],[87.65,49.42,0.82,0.53],[89.3,49.42,0.72,0.64],[88.37,50.16,0.21,1.06],[89.3,50.16,0.72,0.53],[93.31,52.07,1.34,1.81],[95.99,52.07,0.72,1.81],[97.33,52.07,0.72,1.81],[95.99,57.49,0.62,1.28],[90.74,57.6,1.13,1.7],[91.56,57.6,0.31,0.43],[96.71,57.6,0.62,1.06],[88.68,58.24,0.51,0.43],[95.06,61.32,0.82,0.53],[96.3,61.32,1.03,0.64],[95.06,62.49,0.72,0.64],[96.3,62.59,1.03,0.53],[96.71,65.78,0.62,0.64],[95.99,66.42,0.72,0.53],[95.37,67.06,0.62,0.64],[92.08,67.27,0.51,0.74],[97.33,67.59,0.62,0.43]];
   const els = L.map(([x, y, w, h]) => { const i = document.createElement('i'); i.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; box.appendChild(i); return i; });

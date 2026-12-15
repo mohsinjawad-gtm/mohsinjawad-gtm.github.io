@@ -15,6 +15,11 @@ Open to GTM Engineer and automation roles and to project builds. Remote, working
 - [Reply triage](https://mohsinjawad-gtm.github.io/workflows/reply-triage/): Sorts every reply, pings you about the hot ones and drafts your answer in Gmail. You hit send.
 - [Hiring-signal radar](https://mohsinjawad-gtm.github.io/workflows/hiring-signal-radar/): Finds companies hiring for roles you care about and tells you who to email, why now and what to say.
 - [Reddit intent radar](https://mohsinjawad-gtm.github.io/workflows/reddit-intent-radar/): Catches people asking for a tool or venting about a competitor, with a helpful reply idea.
+- [Speed-to-lead router](https://mohsinjawad-gtm.github.io/workflows/speed-to-lead-router/): A new form fill gets researched, scored and routed to a rep, with a drafted reply in Slack, in about a minute.
+- [Post-call follow-up](https://mohsinjawad-gtm.github.io/workflows/post-call-follow-up/): A call transcript becomes a summary, next steps, a CRM note and a follow-up email waiting in Gmail drafts.
+- ["Why now" news trigger](https://mohsinjawad-gtm.github.io/workflows/why-now-news-trigger/): Funding, launches and hiring news on your target accounts, with a first line for each, in one Slack digest every Monday.
+- [Stale-deal digest](https://mohsinjawad-gtm.github.io/workflows/stale-deal-digest/): Open deals with no next step, no activity or a passed close date, grouped by rep in one Slack post. No AI, no cost.
+- [CRM hygiene check](https://mohsinjawad-gtm.github.io/workflows/crm-hygiene-check/): Duplicates, bounced emails, role inboxes and missing fields, with a suggested fix for each in a sheet. Changes nothing.
 
 ## Free tools
 - [All free tools](https://mohsinjawad-gtm.github.io/tools/): Hub for the outbound stack builder game and the cold email launch planner.
