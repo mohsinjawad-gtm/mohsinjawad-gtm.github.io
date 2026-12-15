@@ -1,0 +1,28 @@
+# Applies any committed _bundle/*.patch64 (a git patch, xz-compressed, base64) and deletes it.
+# Exists so many files can be updated in one commit from the browser editor.
+name: Apply update bundle
+on:
+  push:
+    paths: ['_bundle/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and commit
+        run: |
+          shopt -s nullglob
+          for f in _bundle/*.patch64; do
+            tr -d ' \n\r' < "$f" | base64 -d | xz -d | git apply --whitespace=nowarn
+            git rm -q "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply update bundle"
+            git push
+          fi
