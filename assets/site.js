@@ -303,8 +303,10 @@
 })();
 (() => {
   const OFF = 'mj-pip-off', SEEN = 'mj-pip-seen';
-  let off = false; try { off = !!localStorage.getItem(OFF); } catch {}
-  document.querySelector('.ach-panel .reset')?.addEventListener('click', () => { try { localStorage.removeItem(OFF); } catch {} });
+  // "Hide Pip" lasts for this visit only (sessionStorage). Clear the old permanent flag so earlier hides expire.
+  try { localStorage.removeItem(OFF); } catch {}
+  let off = false; try { off = !!sessionStorage.getItem(OFF); } catch {}
+  document.querySelector('.ach-panel .reset')?.addEventListener('click', () => { try { sessionStorage.removeItem(OFF); } catch {} });
   if (off) return;
   const page = document.body.dataset.page || '', path = location.pathname;
   const TIPS = {
@@ -402,7 +404,7 @@
   wrap.querySelector('.pip-bird').addEventListener('click', () => bubble.hidden ? say(i, true) : say(i + 1, true));
   wrap.querySelector('.pip-next').addEventListener('click', () => say(i + 1, true));
   wrap.querySelector('.pip-achv').addEventListener('click', e => { e.stopPropagation(); document.querySelector('.trophy')?.click(); });
-  wrap.querySelector('.pip-hide').addEventListener('click', () => { try { localStorage.setItem(OFF, '1'); } catch {} wrap.remove(); });
+  wrap.querySelector('.pip-hide').addEventListener('click', () => { try { sessionStorage.setItem(OFF, '1'); } catch {} wrap.remove(); });
   wrap.querySelector('.pip-x').addEventListener('click', () => { bubble.hidden = true; clearTimeout(hideTimer); });
 
   /* ---------- Chirps: short sales advice and squawks ---------- */
